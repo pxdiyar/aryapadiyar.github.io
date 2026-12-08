@@ -20,6 +20,7 @@ These are the major components on the final Board B, as built and tested (passiv
 | Comparator | Dual voltage comparator | Texas Instruments | LM393P | Clean digital open/closed signal at a safe 3.3 V logic level (Section 2) |
 | 5 V regulator | Linear regulator, TO-220 | STMicroelectronics | L7805CV | Cheap, robust, runs cool at Board B's current (Section 3) |
 | Power source | 9 V 1 A regulated wall adapter | Adafruit | 63 | Always-on power for a dispenser that sits on a counter (Section 4) |
+| 3.3 V supply | Curiosity Nano on-board LDO (VTG) | Microchip | MIC5353 (on the DM164150) | Already on the Nano, 500 mA, one shared 3.3 V reference for the PIC and analog parts (Section 5) |
 | DC input jack | Barrel jack, 5.5/2.1 mm | Same Sky | PJ-102AH | Mates with the adapter plug |
 
 > **Final build update (Dec 2026):** the component choices did not change after the Rev 3 sensor switch. The only substitutions during assembly were passive values and the fuse holder, listed on the [schematic](../04-Schematic/schematic.md) page (Rev 4A, as built). The planned MCC table below has been replaced with the configuration the final firmware actually uses.
@@ -111,6 +112,30 @@ These are the major components on the final Board B, as built and tested (passiv
 **Choice:** Option 1: Adafruit 9 VDC 1000 mA regulated wall adapter
 
 **Rationale:** A pill dispenser stays in one place and must run reliably every day, so a wall adapter suits it better than a battery. A 9 V battery would drop below the L7805's minimum input early in its discharge. 9 V is the lowest standard adapter voltage that still clears the regulator's 2 V dropout with margin, so it keeps regulator heat lower than the 12 V adapter would. Its 1 A rating is far above what Board B draws. Its 5.5 mm / 2.1 mm plug mates with the PJ-102AH barrel jack already in the block diagram. It is regulated and UL listed, and it is in stock. The 12 V adapter is not.
+
+---
+
+## 5. 3.3 V Supply (for the PIC and the analog section)
+
+**Subsystem: Board B – Cap / Lid Sensing (power)**
+
+> **Added after the External Design Review.** The teaching team pointed out that the block diagram has a 3.3 V supply block that this page did not cover, asked where the 3.3 V comes from when the board only has a 5 V regulator, and noted that VBUS is normally an output from the computer's USB port. This section answers those points.
+
+| Solution | Pros | Cons |
+|---|---|---|
+| **Option 1.**<br>Curiosity Nano's on-board 3.3 V regulator (Microchip MIC5353 LDO, 500 mA), output on the Nano's VTG pin<br>Included with the Nano (no extra cost) | \* Already on the board, no extra parts or layout<br>\* 500 mA is far more than Board B's 3.3 V loads (under 15 mA for the sensor, op-amp, comparator and LEDs)<br>\* The PIC and every analog part share the same 3.3 V reference, so the ADC reading and the comparator threshold track each other | \* Needs 5 V on the Nano's VBUS, which is normally the USB 5 V line from the computer, so the L7805 and USB must never be connected at the same time (JP1 is removed whenever USB is plugged in)<br>\* The whole analog section depends on the Nano's VTG header pin |
+
+| Solution | Pros | Cons |
+|---|---|---|
+| **Option 2.**<br>Separate 3.3 V LDO on Board B, Microchip MCP1700-3302E/TO (TO-92, 250 mA), fed from the L7805's 5 V, driving VTG with the Nano's own regulator turned off<br>Low cost (under $1) | \* No 5 V is fed into VBUS, which addresses the teaching team's concern directly<br>\* Board B controls its own 3.3 V rail, with a test point and LED on it<br>\* 250 mA covers the PIC and all analog parts with a wide margin | \* One more part and two capacitors on the PCB<br>\* The Nano's on-board regulator has to be disabled so two supplies don't fight on VTG<br>\* Not available in time for the Rev 4 PCB order |
+
+| Solution | Pros | Cons |
+|---|---|---|
+| **Option 3.**<br>Run the whole board at 5 V: L7805 output into VTG | \* No 3.3 V regulator at all<br>\* The PIC18F57Q43 is rated from 1.8 V to 5.5 V, so it runs at 5 V | \* Every analog voltage, the comparator threshold and the ADC reference would scale to 5 V, so R19, VREF, the gain and the threshold all have to be redesigned<br>\* Signals to the hub would be 5 V while the team bus is 3.3 V |
+
+**Choice (as built):** Option 1: the Curiosity Nano's on-board 3.3 V regulator on VTG, with 5 V from the L7805 into VBUS through JP1
+
+**Rationale:** The PIC18F57Q43 runs at any voltage from 1.8 V to 5.5 V, so 3.3 V is fully within its operating range, and keeping everything at 3.3 V means no Board B signal can go above the team bus level or the PIC's pin limits. The Nano's on-board regulator already supplies 3.3 V on VTG with plenty of current, so it was the fastest path to a working Rev 4 board. Its weakness is exactly what the teaching team flagged: it relies on feeding 5 V into VBUS, which is normally the USB output, so JP1 has to be removed whenever the USB cable is connected. **For Version 2.0 I would switch to Option 2**: a separate MCP1700 3.3 V LDO driving VTG, with nothing fed into VBUS (see [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md)).
 
 ---
 

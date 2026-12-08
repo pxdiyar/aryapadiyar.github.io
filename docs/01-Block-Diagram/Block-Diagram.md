@@ -22,6 +22,8 @@ This block diagram shows how my subsystem, Board B, is laid out and how it conne
 
 ![Board B Block Diagram](individual-block-diagram.png)
 
+**Figure 1:** Board B block diagram. It shows the design as drawn; on the final board the reverse-polarity diode in the input-protection block is a wire jumper because no 1N5819 was in stock (see the [schematic](../04-Schematic/schematic.md), Rev 4A).
+
 Source files: [block diagram source (.drawio + .svg)](block-diagram-source.zip). Related pages: [Component Selection](../02-Component-Selection/Component-Selection.md) · [Schematic](../04-Schematic/schematic.md) · [Power Budget](../05-Power-Budget/Power-Budget.md)
 
 ## What changed since the last version
@@ -33,6 +35,15 @@ Source files: [block diagram source (.drawio + .svg)](block-diagram-source.zip).
 | Added input protection (fuse + reverse diode) and JP1 to VBUS | Matches the schematic's power section. |
 | Added UART_RX (pin 4) and UART_TX (pin 7) to J1, the heartbeat LED, the debug button and the power-good LED | Matches the team pinout and the debug features in the schematic. |
 | Removed the power arrows | Power is shown by the dashed supply-domain boxes, as the block diagram checklist requires. |
+
+## Response to External Design Review feedback
+
+| Feedback | Response |
+|---|---|
+| "Where is your 3.3V coming from? You only have a 5V reg." | The 3.3 V block is the Curiosity Nano's on-board regulator (MIC5353 LDO, 500 mA). The L7805 makes 5 V, the Nano turns it into 3.3 V on its VTG pin, and VTG powers the PIC, the photoresistor divider, the MCP6004 and the LM393. This is now explained in [Component Selection, Section 5](../02-Component-Selection/Component-Selection.md#5-33-v-supply-for-the-pic-and-the-analog-section). |
+| "You have a 3.3V voltage regulator in your block diagram, which is missing in the component selection." | Added as Section 5 of Component Selection, with three options compared and the reason for the choice. |
+| "VTG should be receiving 5V (not VBUS) … VBUS is output from your computer." | The board was built feeding 5 V into VBUS through jumper JP1, so the Nano's own regulator makes the 3.3 V. JP1 is removed whenever the USB cable is plugged in, so the L7805 and the computer's USB 5 V are never connected together. Putting 5 V on VTG would run the PIC and every analog part at 5 V, which would push signals above the team's 3.3 V bus and require redesigning the sensor, gain and threshold resistors. The better fix, planned for [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md), is a separate 3.3 V LDO on Board B driving VTG, so nothing is fed into VBUS. |
+| "Double check that your PIC can fully operate at 3.3V." | It can: the PIC18F57Q43 is rated from 1.8 V to 5.5 V, and the final board runs at 3.3 V. |
 
 ## How I structured the diagram
 
