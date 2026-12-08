@@ -43,10 +43,18 @@ In KiCad 10 the design passes the Design Rules Check with **0 violations, 0 unco
 
 Every footprint is in my custom `AP_Footprints` library and has my initials in its name. I made a new footprint for the Curiosity Nano, `AP_PIC18F57Q43_Curiosity_Nano_2x28_W15.24mm`: two 1x28 rows at 2.54 mm pitch, 0.6 in (15.24 mm) apart, with pin 1 and pin 56 at the USB end. The Nano plugs into two 1x28 female headers, so it can be removed for programming or replacement.
 
+## Photos of the real board
+
+![Bare Board B PCB before soldering](BoardB_Raw_PCB.jpg)
+**Figure 3:** The bare Rev 4 PCB as it came back, before any parts were soldered. The silkscreen shows every reference designator, my initials ("AP") and "BOARD B TEAM 102 REV 4".
+
 ## As built
 
 ![Assembled Board B PCB](BoardB_Assembled.jpg)
-**Figure 3:** The assembled Board B PCB, with my initials ("AP") in copper and "BOARD B TEAM 102 REV 4" on the silkscreen, powered from USB. Yellow is the heartbeat LED (D3), red is the lid LED (D4), and green is the 5 V power-good LED (D2).
+**Figure 4:** The assembled Board B PCB, with my initials ("AP") in copper and "BOARD B TEAM 102 REV 4" on the silkscreen, powered from USB. Yellow is the heartbeat LED (D3), red is the lid LED (D4), and green is the 5 V power-good LED (D2).
+
+![Back of the assembled Board B PCB](BoardB_Assembled_Back.jpg){ width="450" }
+**Figure 5:** The back of the finished board after soldering and testing. The yellow ceramic capacitor is C4, fitted across the op-amp socket pins after its pad lifted, and the red wire is a rework jumper added during testing and integration (see the table below and the [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md) page).
 
 The copper layout did not change after manufacturing. These parts were substituted or reworked during assembly, and the [schematic](../04-Schematic/schematic.md) (Rev 4A) and the KiCad project below were updated to match:
 
