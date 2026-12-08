@@ -46,7 +46,7 @@ Every footprint is in my custom `AP_Footprints` library and has my initials in i
 ## As built
 
 ![Assembled Board B PCB](BoardB_Assembled.jpg)
-**Figure 3:** The assembled Board B PCB, with my initials ("AP") in copper and "BOARD B TEAM 102 REV 4" on the silkscreen, powered from USB and running the verification firmware. Yellow is the heartbeat LED (D3), red is the lid LED (D4), and green is the 5 V power-good LED (D2).
+**Figure 3:** The assembled Board B PCB, with my initials ("AP") in copper and "BOARD B TEAM 102 REV 4" on the silkscreen, powered from USB. Yellow is the heartbeat LED (D3), red is the lid LED (D4), and green is the 5 V power-good LED (D2).
 
 The copper layout did not change after manufacturing. These parts were substituted or reworked during assembly, and the [schematic](../04-Schematic/schematic.md) (Rev 4A) and the KiCad project below were updated to match:
 
@@ -59,7 +59,7 @@ The copper layout did not change after manufacturing. These parts were substitut
 | F1 | TR5 fuse in socket | 5×20 mm fuse holder wired to the F1 pads (the holder does not fit the TR5 footprint) |
 | C4 | 0.1 µF on its pads | 0.1 µF across U2 pin 4 and pin 11 (C4's left pad lifted during assembly) |
 
-Lessons for the full team PCB: use a 5×20 fuse-holder footprint (or order TR5 fuses), and use through-hole footprints for the resistors, capacitors and LEDs to match the parts actually stocked in Peralta.
+These lessons, and the other changes I would make in a second board, are on the [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md) page.
 
 ## Resources
 

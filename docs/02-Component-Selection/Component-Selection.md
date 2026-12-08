@@ -8,6 +8,22 @@ Board B detects when the pill bottle cap is opened. A photoresistor under the ca
 
 > **Rev 3 update (Oct 27):** the lid sensor changed from a DRV5055 Hall-effect sensor + cap magnet to a photoresistor. The teaching team (Zane Reynolds, after discussing it with Dr. Nichols) recommended the photoresistor because it meets the analog-sensor requirement, works the same way (analog value into the ADC and the comparator), and does not need a magnet in the cap. It is also the sensor we already built and characterized in the Resistive Sensor Lab. The Hall sensor is kept below as Option 3 to show why it was replaced.
 
+## Final major components
+
+These are the major components on the final Board B, as built and tested (passive components, buttons, headers and LEDs are listed in the [Bill of Materials](../03-BOM/BOM.md)).
+
+| Function | Part | Manufacturer | Part number | Why it was chosen |
+|---|---|---|---|---|
+| Microcontroller | PIC18F57Q43 Curiosity Nano | Microchip | DM164150 | Course-selected; ADC, UART and GPIO for every Board B signal |
+| Lid (light) sensor | CdS photoresistor, 5 mm, with R19 divider resistor | Advanced Photonix (type) | PDV-P8001 | Large, easy-to-detect step between cap closed and open; already characterized in the lab (Section 1) |
+| Signal conditioning (gain, filter buffer, VREF buffer) | Quad rail-to-rail op-amp | Microchip | MCP6004-I/P | Rail-to-rail on 3.3 V, four channels in one DIP-14 |
+| Comparator | Dual voltage comparator | Texas Instruments | LM393P | Clean digital open/closed signal at a safe 3.3 V logic level (Section 2) |
+| 5 V regulator | Linear regulator, TO-220 | STMicroelectronics | L7805CV | Cheap, robust, runs cool at Board B's current (Section 3) |
+| Power source | 9 V 1 A regulated wall adapter | Adafruit | 63 | Always-on power for a dispenser that sits on a counter (Section 4) |
+| DC input jack | Barrel jack, 5.5/2.1 mm | Same Sky | PJ-102AH | Mates with the adapter plug |
+
+> **Final build update (Dec 2026):** the component choices did not change after the Rev 3 sensor switch. The only substitutions during assembly were passive values and the fuse holder, listed on the [schematic](../04-Schematic/schematic.md) page (Rev 4A, as built). The planned MCC table below has been replaced with the configuration the final firmware actually uses.
+
 ---
 
 ## 1. Lid Sensor (Light Sensor)
@@ -28,7 +44,7 @@ Board B detects when the pill bottle cap is opened. A photoresistor under the ca
 
 **Choice:** Option 1: CdS photoresistor (light-lab part) with a 3.9 kΩ divider resistor
 
-**Rationale:** The photoresistor gives the biggest, cleanest signal for the least hardware. We already measured it, so R19 was chosen from real data: the geometric mean of the low-light and room-light readings, √(11.07k × 1.54k) ≈ 4.1 kΩ, rounded to the standard 3.9 kΩ, which gives the widest voltage swing between those two conditions. With the cap closed the divider sits at 0.26 V, and any normal room light pushes it to 0.86 V or more, so a 0.54 V comparator threshold has margin on both sides. The phototransistor would need an extra current-to-voltage stage, and the Hall sensor needs a magnet in the cap, which is the main reason the teaching team recommended the switch. The one weakness, a dark room, is covered in firmware: if the cap is reported closed for a full dose window while DOSE_READY is active, Board B raises LID_FAULT so the hub can still alert the user.
+**Rationale:** The photoresistor gives the biggest, cleanest signal for the least hardware. We already measured it, so R19 was chosen from real data: the geometric mean of the low-light and room-light readings, √(11.07k × 1.54k) ≈ 4.1 kΩ, rounded to the standard 3.9 kΩ, which gives the widest voltage swing between those two conditions. With the cap closed the divider sits at 0.26 V, and any normal room light pushes it to 0.86 V or more, so a 0.54 V comparator threshold has margin on both sides. The phototransistor would need an extra current-to-voltage stage, and the Hall sensor needs a magnet in the cap, which is the main reason the teaching team recommended the switch. The one weakness is a dark room, where the cap reads closed even when it is open. The final firmware flags LID_FAULT when the sensor is disconnected or stuck at a rail, and the hub keeps track of the dose window and alerts the user if the cap was never opened. A small LED inside the bottle neck would remove the weakness completely; it is on the [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md) list.
 
 ---
 
@@ -112,28 +128,30 @@ Board B detects when the pill bottle cap is opened. A photoresistor under the ca
 | RD0 | Digital input | Input | Hub J2 | DOSE_READY (Hub → Board B) | 1 |
 | RD1 | Digital output | Output | Hub J2 | LID_OPEN (Board B → Hub) | 2 |
 | RD2 | Digital output | Output | Hub J2 | LID_FAULT (Board B → Hub) | 3 |
-| RC3 | UART1 RX | Input | Hub J2 | UART_RX (Hub → Board B) | 4 |
+| RC3 | UART1 RX (weak pull-up) | Input | Hub J2 | UART_RX (Hub → Board B) | 4 |
 | RD4 | Digital output | Output | Hub J2 | HEARTBEAT_B (Board B → Hub) | 5 |
 | RC2 | UART1 TX | Output | Hub J2 | UART_TX (Board B → Hub) | 7 |
+| RF3 | Digital output | Output | Nano on-board LED0 (active low) | Debug, mirrors D4 | — |
+| RF0 / RF1 | UART3 TX / RX | Output / Input | Nano on-board USB debugger (virtual COM port) | Debug serial | — |
 | VBUS | 5 V power | Input (via JP1) | L7805CV output | 5 V rail | — |
 | VTG | 3.3 V power | Output | Photoresistor divider, MCP6004, LM393, LEDs, pull-ups | 3.3 V rail | — |
 | GND | Ground | — | Board ground, Hub ground | GND | 8 |
 
 J1 pin 6 is spare.
 
-## MCC Configuration (PIC18F57Q43, planned)
+## Microcontroller configuration (final firmware)
 
-Planned MPLAB Code Configurator (MCC) setup for every microcontroller peripheral and pin Board B uses. MCC screenshots will replace this table once the firmware project is built.
+The final firmware ([v3](../07-Microcontroller-Code/microcontroller-code.md)) is written directly against the PIC registers instead of MCC, so this table lists the register-level setup it uses for every peripheral and pin. Each row is the setting MCC would generate for the same module.
 
-| MCC module | Setting | Pins | Purpose |
+| Module | Setting | Pins | Purpose |
 |---|---|---|---|
-| Clock Control | HFINTOSC, 64 MHz | — | System clock |
-| ADCC | Single-ended, right-justified result, FRC clock, VDD reference | RA0 (ANA0) | Reads the conditioned light level |
-| Pin Manager: digital inputs | Input, digital, RD3 weak pull-up off (external 10k) | RB0, RD0, RD3 | Comparator output, DOSE_READY from the hub, debug button |
-| Pin Manager: digital outputs | Output, push-pull, start low | RC5, RF2, RD1, RD2, RD4 | Lid LED, heartbeat LED, LID_OPEN, LID_FAULT, HEARTBEAT_B |
-| UART1 | 9600 baud, 8-N-1, TX and RX enabled | RC2 (TX1), RC3 (RX1) | Serial link to the hub |
-| TMR0 | 1 ms periodic interrupt | — | Debounce, heartbeat timing, dose-window timeout |
-| Interrupt Manager | Global + peripheral interrupts on; TMR0 and UART1 RX | — | Event handling |
+| Oscillator | HFINTOSC, 64 MHz (`RSTOSC = HFINTOSC_64MHZ`) | — | System clock |
+| ADCC | Single-ended, 12-bit, right-justified, FRC clock, VDD (3.3 V) reference, channel ANA0 | RA0 | Reads the conditioned light level every 10 ms |
+| GPIO inputs | Digital input (ANSEL = 0, TRIS = 1); external 10 kΩ pull-ups on RB0 and RD3 | RB0, RD0, RD3 | Comparator output, DOSE_READY from the hub, debug button |
+| GPIO outputs | Digital output, push-pull, start low (LED0 starts high, active low) | RC5, RF2, RF3, RD1, RD2, RD4 | Lid LED, heartbeat LED, Nano LED0, LID_OPEN, LID_FAULT, HEARTBEAT_B |
+| UART1 (hub) | 9600 baud, 8-N-1, TX and RX on; PPS: RC2 → U1TX, U1RX ← RC3; weak pull-up on RC3 | RC2 (J1 pin 7), RC3 (J1 pin 4) | `LID:x` / `FAULT:x` messages to the hub, `?` status requests from the hub |
+| UART3 (debug) | 9600 baud, 8-N-1; PPS: RF0 → U3TX, U3RX ← RF1 | RF0, RF1 | Status line over the Nano's USB serial port |
+| Timing | 1 ms main loop (`__delay_ms(1)`), no interrupts; UART output buffered and sent one byte per loop | — | Debounce, 1 Hz heartbeat, fault timers |
 
 ## How the selected parts meet the product requirements
 
@@ -141,7 +159,7 @@ Planned MPLAB Code Configurator (MCC) setup for every microcontroller peripheral
 |---|---|
 | Detect when the cap is opened | Photoresistor divider steps from 0.26 V (closed) to 0.86 V or more (open); LM393 converts that into LID_OPEN on RB0 → RD1 → hub |
 | Analog signal chain into the ADC | Photoresistor → MCP6004 gain (G = 1.33 about VREF = 0.25 V) → 15.9 Hz low-pass filter → buffer → RA0 |
-| Flag a fault | Firmware compares the ADC reading with the comparator state and the dose window and drives LID_FAULT |
+| Flag a fault | Firmware compares the ADC reading with the comparator state and checks for a disconnected or stuck sensor, then drives LID_FAULT |
 | Safe logic levels | Every analog part runs from the Nano's 3.3 V rail, so no signal can exceed the PIC's pin limits |
-| Reliable, always-on power | 9 V wall adapter → fuse + reverse diode → L7805CV → 5 V VBUS; see the [Power Budget](../05-Power-Budget/Power-Budget.md) |
+| Reliable, always-on power | 9 V wall adapter → fuse → L7805CV → 5 V VBUS; see the [Power Budget](../05-Power-Budget/Power-Budget.md) |
 | Team communication | Five digital lines plus UART on the 8-pin ribbon to the hub, matching the team pinout |

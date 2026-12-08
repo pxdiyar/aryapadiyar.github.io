@@ -11,16 +11,16 @@ as part of<br>
 for<br>
 <font size= "5">Team 102</font><br>
 
-<b>Submission: October 28, 2026 (External Design Review)</b>
+<b>Submission: December 7, 2026 (Final Documentation)</b>
 </center>
 
 ## Introduction
 
-This datasheet documents **Board B: Cap / Lid Sensing**, my subsystem of Team 102's Automatic Pill Dispenser for EGR 304 (Embedded Systems Design) at Arizona State University. It collects the block diagram, component selection, bill of materials, schematic and power budget for the board, so a reader can see what the board does, why each part was chosen, and how it connects to the rest of the dispenser.
+This datasheet documents **Board B: Cap / Lid Sensing**, my subsystem of Team 102's Automatic Pill Dispenser for EGR 304 (Embedded Systems Design) at Arizona State University. It collects the block diagram, component selection, bill of materials, schematic, power budget, PCB, firmware and a Version 2.0 plan for the board, so a reader can see what the board does, why each part was chosen, and how it connects to the rest of the dispenser.
 
 ### Project Summary
 
-Missed doses and accidental double doses are a common problem for people managing daily medication. Team 102 (Arya Padiyar, Natalia Diaz, Samandar Kholmuminov and Taylor Calli) is building an automatic pill dispenser that presents the right dose at the right time and makes it hard to take an extra or early dose. A central hub board coordinates four subsystem boards, each built around a PIC18F57Q43 Curiosity Nano with its own sensor or actuator and analog signal chain: a carousel drive with jam detection, optical dose-confirmation sensing, audible alerts, and lid sensing. The boards share data over an 8-pin ribbon cable.
+Missed doses and accidental double doses are a common problem for people managing daily medication. Team 102 (Arya Padiyar, Natalia Diaz, Samandar Kholmuminov and Taylor Callo) is building an automatic pill dispenser that presents the right dose at the right time and makes it hard to take an extra or early dose. A central hub board coordinates four subsystem boards, each built around a PIC18F57Q43 Curiosity Nano with its own sensor or actuator and analog signal chain: a carousel drive with jam detection, optical dose-confirmation sensing, audible alerts, and lid sensing. The boards share data over an 8-pin ribbon cable.
 
 ### My Contribution
 
@@ -29,6 +29,11 @@ I designed **Board B**, which tells the hub when the pill bottle cap is opened. 
 > **Rev 3 (October 27, 2026):** on the teaching team's recommendation, the original Hall-effect sensor and cap magnet were replaced by a photoresistor. Every page below has been updated to match.
 >
 > **Rev 4 (November 9, 2026):** every part now has a footprint from my `AP_Footprints` library, and the board is laid out as a 2-layer PCB. See the [PCB Design](06-PCB-Design/PCB-Design.md) page.
+>
+> **Final (December 7, 2026):** the board was assembled (Rev 4A, as built), verified, and integrated with the hub. This version adds the final firmware (v3), the [Hardware V2.0](08-Hardware-V2/Hardware-V2.md) page and a [Resources](09-Resources/Resources.md) page, and updates every page to the final design.
+
+![Assembled Board B PCB](06-PCB-Design/BoardB_Assembled.jpg){ width="500" }
+**Figure 1:** The final, assembled Board B.
 
 ## Datasheet Pages
 
@@ -40,5 +45,7 @@ I designed **Board B**, which tells the hub when the pill bottle cap is opened. 
 | [Schematic](04-Schematic/schematic.md) | Rev 4A (as built) KiCad schematic, design calculations and PDF |
 | [Power Budget](05-Power-Budget/Power-Budget.md) | Current on each rail, spreadsheet download and conclusions |
 | [PCB Design](06-PCB-Design/PCB-Design.md) | 2-layer PCB layout, design rules, Gerbers and KiCad project |
-| [Microcontroller Code](07-Microcontroller-Code/microcontroller-code.md) | Firmware used to verify the subsystem hardware, with the packaged MPLAB X project |
+| [Microcontroller Code](07-Microcontroller-Code/microcontroller-code.md) | Final firmware (v3), with the packaged MPLAB X project |
+| [Hardware V2.0](08-Hardware-V2/Hardware-V2.md) | What I would change in a second version of the board, and why |
+| [Resources](09-Resources/Resources.md) | Final MPLAB X project, KiCad project, Gerbers and other downloads |
 | [Appendix](Appendix/index.md) | Photoresistor lab measurements used in the design |

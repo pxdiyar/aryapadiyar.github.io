@@ -8,7 +8,7 @@ tags:
 ## Overview
 
 **Arya Padiyar — Team 102: Automatic Pill Dispenser**
-**Subsystem: Board B — Cap / Lid Sensing (Rev 3, unchanged in Rev 4)**
+**Subsystem: Board B — Cap / Lid Sensing (Rev 3, unchanged in Rev 4 and the final build)**
 
 This block diagram shows how my subsystem, Board B, is laid out and how it connects to the team's hub board.
 
@@ -41,9 +41,31 @@ I grouped every block by the supply rail it runs on (9V, 5V, 3.3V dashed boxes) 
 ## How it meets the product requirements
 
 - **Detect when the cap is opened:** the divider voltage rises sharply when light reaches the sensor. From my light-lab measurements (46.3 kΩ covered, 11.07 kΩ low light, 1.54 kΩ room light), the divider gives about 0.26 V with the cap closed and 0.86–2.37 V with the cap open on the 3.3 V rail.
-- **Analog signal chain:** RA0 reads the conditioned light level, so firmware can tune the open/closed threshold and flag LID_FAULT when the reading is outside the expected range (for example, stuck at the 3.3 V rail).
+- **Analog signal chain:** RA0 reads the conditioned light level, so firmware can set the open/closed threshold and flag LID_FAULT when the reading is outside the expected range (about 0 V for a disconnected sensor, or stuck at the 3.3 V rail).
 - **Reliable digital state:** the LM393 with hysteresis gives the hub a clean LID_OPEN signal without chatter at the threshold.
 - **Safe logic levels:** every analog part runs from 3.3 V, so nothing can exceed the PIC's pin limits.
+
+## How each block meets the team's product requirements
+
+The team's product requirements for the dispenser come down to: know whether the user actually opened the bottle when a dose was due, report problems instead of failing silently, run reliably every day from wall power, be safe to handle and service, and work as one system with the hub over the shared ribbon cable. This table shows what each block on the diagram does toward those requirements.
+
+| Block | What it does | Product requirement it supports |
+|---|---|---|
+| Ambient light → photoresistor + R19 divider | Turns "cap open / closed" into a voltage (≈ 0.26 V closed, 0.86–2.37 V open) | Know when the user opens the bottle to take a dose |
+| MCP6004 amplifier (gain about VREF) | Stretches the small closed/open difference across more of the ADC range | Reliable detection of the cap state; meets the analog signal-chain requirement |
+| Low-pass filter (15.9 Hz) | Removes light flicker and electrical noise before the ADC | Reliable detection, no false "open" readings |
+| Unity-gain buffer → RA0 (ADC) | Drives the ADC pin with low impedance so the reading is accurate | Lets firmware measure the light level and detect sensor faults |
+| LM393 comparator with hysteresis → RB0 | Gives a clean open/closed signal that does not chatter at the threshold | Reliable cap state; independent second check for LID_FAULT |
+| PIC18F57Q43 Curiosity Nano | Compares the ADC and comparator, decides open/closed and fault, drives the LEDs and the hub signals | Report the cap state and any fault to the hub |
+| Lid status LED (RC5) | On while the cap is open, blinks when a dose is due, strobes on a fault | Prompt the user and show problems without a computer |
+| Heartbeat LED (RF2) and HEARTBEAT_B | 1 Hz blink on the board and to the hub | Hub can tell Board B is alive and raise an alert if it stops |
+| Debug button (RD3) | Re-sends the current status to the hub | Testing and servicing |
+| J1 ribbon connector (DOSE_READY, LID_OPEN, LID_FAULT, HEARTBEAT_B, UART) | Carries every Board B signal to and from the hub on the team pinout | Work as one system with the hub and the other boards |
+| 9 V barrel jack + wall adapter | Continuous power from an outlet | Run every day without batteries running out |
+| Fuse (and reverse-polarity protection) | Limits current if something shorts | Safe to use and handle |
+| L7805CV 5 V regulator → Nano VBUS (JP1) | Steady 5 V from the 9 V adapter | Reliable power for the whole board |
+| Nano 3.3 V (VTG) rail for all analog parts | Keeps every signal at or below the PIC's 3.3 V pin limit | Safe logic levels, no damage to the microcontroller |
+| Power-good LED | Shows the 5 V rail is up | Quick check during setup and servicing |
 
 ## Connector J1 → Hub J2
 

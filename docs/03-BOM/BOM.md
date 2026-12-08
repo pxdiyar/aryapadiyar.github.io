@@ -5,17 +5,19 @@ tags:
 - Board B
 ---
 
-**Arya Padiyar | Team 102 | Board B: Cap / Lid Sensing | Rev 4**
+**Arya Padiyar | Team 102 | Board B: Cap / Lid Sensing | Rev 4A (final, as built)**
 
 ## Overview
 
 This is the bill of materials for Board B, generated from the Rev 4 [schematic](../04-Schematic/schematic.md) (KiCad *Generate BOM*, grouped by value) and checked against the [block diagram](../01-Block-Diagram/Block-Diagram.md) and [component selection](../02-Component-Selection/Component-Selection.md). Reference designators match the schematic. Every part on the board is listed, including the ones I'm taking from Peralta 109 stock or the course kit.
 
-The table is sorted by where each part comes from. Only four parts have to be bought; everything else (passives, LEDs, headers, jumpers, test points, IC sockets, the barrel jack, fuse and 1N5819) is in Peralta 109 general stock, and the Curiosity Nano is from the course kit.
+The table is sorted by where each part comes from. Only four parts have to be bought; everything else (passives, LEDs, headers, jumpers, test points, IC sockets, the barrel jack and fuse) is in Peralta 109 general stock, and the Curiosity Nano is from the course kit.
 
 ## Bill of Materials
 
-*Table 1: Board B bill of materials (Rev 4: same parts as Rev 3, plus the Curiosity Nano socket headers needed by the PCB). Prices are Mouser / Adafruit single-quantity prices checked on October 29, 2026.*
+> **Final update (Dec 2026):** the table now matches the board as built (Rev 4A). Parts that were substituted during assembly because the designed value was not in stock are marked **as built**; see the [schematic](../04-Schematic/schematic.md) page for the reason for each.
+
+*Table 1: Board B bill of materials, Rev 4A as built. Prices are Mouser / Adafruit single-quantity prices checked on October 29, 2026.*
 
 | **Part / Description** | **Qty on Board** | **Qty to Order** | **Unit Cost** | **Total Cost** | **Manufacturer** | **Manufacturer #** | **Source / Vendor Link** | **Datasheet** | **Schematic Reference Designators** |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
@@ -26,23 +28,23 @@ The table is sorted by where each part comes from. Only four parts have to be bo
 | Microcontroller board, PIC18F57Q43 Curiosity Nano | 1 | — | — | — | Microchip | DM164150 | Course kit | [Product page](https://www.microchip.com/en-us/development-tool/DM164150) | U1 |
 | Quad op-amp, rail-to-rail, DIP-14 | 1 | — | — | — | Microchip | MCP6004-I/P | Peralta 109 stock | [Product page](https://www.microchip.com/en-us/product/MCP6004) | U2 |
 | DC barrel jack, 5.5/2.1 mm | 1 | — | — | — | Same Sky | PJ-102AH | Peralta 109 stock | — | J2 |
-| Fuse, 500 mA 250 V slow-blow, TR5 + socket | 1 | — | — | — | Littelfuse | TR5 series | Peralta 109 stock | — | F1 |
-| Schottky diode, 40 V 1 A, DO-41 | 1 | — | — | — | — | 1N5819 | Peralta 109 stock | — | D1 |
-| LED, green (power good), 0805 | 1 | — | — | — | — | — | Peralta 109 stock | — | D2 |
-| LED, yellow (heartbeat), 0805 | 1 | — | — | — | — | — | Peralta 109 stock | — | D3 |
-| LED, red (lid status), 0805 | 1 | — | — | — | — | — | Peralta 109 stock | — | D4 |
-| Capacitor 0.1 µF 16 V, 0805 | 8 | — | — | — | — | — | Peralta 109 stock | — | C2, C4, C5, C6, C8, C9, C10, C11 |
-| Capacitor 0.33 µF 25 V, 0805 | 1 | — | — | — | — | — | Peralta 109 stock | — | C1 |
-| Capacitor 1 µF 16 V, 0805 | 1 | — | — | — | — | — | Peralta 109 stock | — | C7 |
+| Fuse, 500 mA, 5×20 mm, in a 5×20 mm holder wired to the F1 pads (**as built**; designed: TR5 + socket) | 1 | — | — | — | — | 5×20 mm | Peralta 109 stock | — | F1 |
+| Wire jumper across the D1 holes (**as built**; designed: 1N5819 Schottky, not in stock) | 1 | — | — | — | — | — | — | — | D1 |
+| LED, green (power good) | 1 | — | — | — | — | — | Peralta 109 stock | — | D2 |
+| LED, yellow (heartbeat) | 1 | — | — | — | — | — | Peralta 109 stock | — | D3 |
+| LED, red (lid status) | 1 | — | — | — | — | — | Peralta 109 stock | — | D4 |
+| Capacitor 0.1 µF 16 V (C4 fitted across U2 pins 4 and 11, **as built**) | 8 | — | — | — | — | — | Peralta 109 stock | — | C2, C4, C5, C6, C8, C9, C10, C11 |
+| Capacitor 1 µF 25 V (**as built**; designed: 0.33 µF) | 1 | — | — | — | — | — | Peralta 109 stock | — | C1 |
+| Capacitor 1 µF 16 V | 1 | — | — | — | — | — | Peralta 109 stock | — | C7 |
 | Electrolytic capacitor 10 µF 25 V, radial 5 mm | 1 | — | — | — | — | — | Peralta 109 stock | — | C3 |
-| Resistor 10 kΩ 1/8 W, 0805 | 10 | — | — | — | — | — | Peralta 109 stock | — | R2, R4, R6, R9, R11, R13, R14, R15, R16, R17 |
-| Resistor 3.9 kΩ 1/8 W, 0805 (LDR divider) | 1 | — | — | — | — | — | Peralta 109 stock | — | R19 |
-| Resistor 3.3 kΩ 1/8 W, 0805 (gain) | 1 | — | — | — | — | — | Peralta 109 stock | — | R3 |
-| Resistor 120 kΩ 1/8 W, 0805 (VREF) | 1 | — | — | — | — | — | Peralta 109 stock | — | R8 |
-| Resistor 51 kΩ 1/8 W, 0805 (threshold) | 1 | — | — | — | — | — | Peralta 109 stock | — | R10 |
-| Resistor 470 kΩ 1/8 W, 0805 (hysteresis) | 1 | — | — | — | — | — | Peralta 109 stock | — | R12 |
-| Resistor 1 kΩ 1/8 W, 0805 | 1 | — | — | — | — | — | Peralta 109 stock | — | R1 |
-| Resistor 330 Ω 1/8 W, 0805 | 2 | — | — | — | — | — | Peralta 109 stock | — | R5, R7 |
+| Resistor 10 kΩ 1/8 W | 10 | — | — | — | — | — | Peralta 109 stock | — | R2, R4, R6, R9, R11, R13, R14, R15, R16, R17 |
+| Resistor 4.3 kΩ 1/8 W, LDR divider (**as built**; designed: 3.9 kΩ) | 1 | — | — | — | — | — | Peralta 109 stock | — | R19 |
+| Resistor 3.3 kΩ 1/8 W (gain) | 1 | — | — | — | — | — | Peralta 109 stock | — | R3 |
+| Resistor 120 kΩ 1/8 W (VREF) | 1 | — | — | — | — | — | Peralta 109 stock | — | R8 |
+| Resistor 100 kΩ 1/8 W, two in parallel = 50 kΩ threshold (**as built**; designed: one 51 kΩ) | 2 | — | — | — | — | — | Peralta 109 stock | — | R10 |
+| Resistor 470 kΩ 1/8 W (hysteresis) | 1 | — | — | — | — | — | Peralta 109 stock | — | R12 |
+| Resistor 1 kΩ 1/8 W | 1 | — | — | — | — | — | Peralta 109 stock | — | R1 |
+| Resistor 330 Ω 1/8 W | 2 | — | — | — | — | — | Peralta 109 stock | — | R5, R7 |
 | Tactile push button, 6 mm THT | 1 | — | — | — | — | — | Peralta 109 stock | — | SW1 |
 | IDC header 2×4, 2.54 mm (ribbon to hub) | 1 | — | — | — | — | — | Peralta 109 stock | — | J1 |
 | Pin header 1×4, 2.54 mm | 1 | — | — | — | — | — | Peralta 109 stock | — | J3 |
@@ -94,5 +96,5 @@ These parts are on the board only to make it easier to test, debug and extend:
 - **Jumpers JP1–JP3** to isolate the 5 V feed into the Nano, the photoresistor, and the comparator output.
 - **Headers:** J3 (spare 9 V / 5 V / 3.3 V / GND), J4 (lets the photoresistor sit next to the cap on wires), J5–J7 (unused PIC pins for expansion). 1×40 header strips from Peralta will be snapped to length.
 - **IC sockets** for U2 and U5 so the op-amp and comparator can be swapped without desoldering.
-- **Fuse F1 and diode D1** protect the board from shorts and a reversed adapter.
+- **Fuse F1** protects the board from shorts. Diode D1 was designed in for reverse-polarity protection but replaced by a jumper on the final board because no 1N5819 was in stock (see [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md)).
 - **Heartbeat LED D3 and debug button SW1** to confirm the firmware is running.

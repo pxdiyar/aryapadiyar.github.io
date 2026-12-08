@@ -105,11 +105,14 @@ Rev 4 passes ERC in KiCad 10 with 0 errors and 0 warnings, and the PCB matches i
 |---|---|
 | Know when the cap is opened | R18/R19 divider → LM393 comparator (with ≈ 69 mV hysteresis) → RB0 → LID_OPEN on ribbon pin 2 |
 | Analog signal chain into the ADC | R18/R19 → U2A gain about VREF → R4/C7 15.9 Hz low-pass → U2B buffer → RA0 |
-| Detect a problem (sensor unplugged, dark room, cap never opened during a dose) | Firmware compares the ADC level, comparator state and DOSE_READY and drives LID_FAULT on pin 3 |
+| Detect a problem (sensor unplugged, sensor stuck, comparator and ADC disagree) | Firmware compares the ADC level with the comparator state and checks for a reading at 0 V or the 3.3 V rail, then drives LID_FAULT on pin 3 |
 | Work with the rest of the dispenser | 8-pin ribbon J1: DOSE_READY in, LID_OPEN / LID_FAULT / HEARTBEAT_B out, UART1 both ways |
 | Safe, reliable power | 9 V adapter → 500 mA fuse → 1N5819 → L7805CV → 5 V VBUS (JP1); all analog on the Nano's 3.3 V rail |
 | Easy to test and debug | TP1–TP9 on every rail and analog stage, JP1–JP3 isolation jumpers, heartbeat LED, debug button, expansion headers J3, J5–J7 |
 
 ## Resources
 
-The Rev 4A (as built) schematic as a PDF download is available [*here*](BoardB_LidSensor_Schematic.pdf). The KiCad project files (schematic, PCB and the custom `AP_Symbols` and `AP_Footprints` libraries) are on the [PCB Design](../06-PCB-Design/PCB-Design.md) page.
+- High-resolution PDF of the Rev 4A (as built) schematic: [*here*](BoardB_LidSensor_Schematic.pdf)
+- Zip of the KiCad ECAD project (schematic, PCB and the custom `AP_Symbols` and `AP_Footprints` libraries), Rev 4A as built: [*here*](../06-PCB-Design/AryaPadiyar_BoardB_PCB_Project.zip)
+
+Improvements for a second version of this schematic are on the [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md) page.
