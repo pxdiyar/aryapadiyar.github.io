@@ -950,9 +950,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-feed-5-v-to-the-nano-in-a-documented-way" class="md-nav__link">
+  <a href="#4-stop-feeding-5-v-into-vbus" class="md-nav__link">
     <span class="md-ellipsis">
-      4. Feed 5 V to the Nano in a documented way
+      4. Stop feeding 5 V into VBUS
     </span>
   </a>
   
@@ -1198,9 +1198,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-feed-5-v-to-the-nano-in-a-documented-way" class="md-nav__link">
+  <a href="#4-stop-feeding-5-v-into-vbus" class="md-nav__link">
     <span class="md-ellipsis">
-      4. Feed 5 V to the Nano in a documented way
+      4. Stop feeding 5 V into VBUS
     </span>
   </a>
   
@@ -1302,10 +1302,10 @@
 <p>F1 was drawn as a TR5 fuse in a socket, but only 5×20 mm fuses and holders were available. The holder does not fit the TR5 footprint, so it is wired to the F1 pads. In V2.0 F1 would use a 5×20 mm PCB fuse-holder footprint so the fuse mounts properly.</p>
 <h3 id="3-put-reverse-polarity-protection-back-as-a-part-that-is-in-stock">3. Put reverse-polarity protection back, as a part that is in stock</h3>
 <p>No 1N5819 was available, so D1 is a wire jumper and the board has no reverse-polarity protection. The adapter plug is keyed, but a different 9 V adapter with the opposite polarity would damage the regulator and the Nano. In V2.0 I would use a diode that Peralta stocks (1N4001 or 1N4007; the extra 0.4 V drop still leaves the L7805 more than its 2 V dropout from a 9 V input) or a P-channel MOSFET for lower loss.</p>
-<h3 id="4-feed-5-v-to-the-nano-in-a-documented-way">4. Feed 5 V to the Nano in a documented way</h3>
-<p>The L7805 feeds the Curiosity Nano's VBUS pin through jumper JP1. Microchip documents VBUS mainly as the USB 5 V output, and JP1 has to be removed whenever the USB cable is plugged in, or the regulator and the PC's USB port are tied together. This was a risk throughout the semester. In V2.0 I would add a Schottky diode in series with the L7805 output (OR-ing it with USB 5 V) so both can be connected safely, or power the board's 3.3 V parts from my own 3.3 V LDO and keep the Nano's power separate.</p>
+<h3 id="4-stop-feeding-5-v-into-vbus">4. Stop feeding 5 V into VBUS</h3>
+<p>The L7805 feeds the Curiosity Nano's VBUS pin through jumper JP1, and the Nano's on-board regulator makes the 3.3 V on VTG. The teaching team flagged this at the External Design Review: VBUS is normally the USB 5 V output from the computer, and JP1 has to be removed whenever the USB cable is plugged in, or the regulator and the PC's USB port are tied together. In V2.0 I would add my own 3.3 V LDO (MCP1700-3302E) fed from the L7805's 5 V and drive VTG from it, with the Nano's on-board regulator turned off, so nothing is fed into VBUS and USB can stay connected for programming and debugging. This is Option 2 in <a href="../../02-Component-Selection/Component-Selection/#5-33-v-supply-for-the-pic-and-the-analog-section">Component Selection, Section 5</a>.</p>
 <h3 id="5-make-the-33-v-feed-to-the-analog-section-more-robust">5. Make the 3.3 V feed to the analog section more robust</h3>
-<p>Every analog part (photoresistor divider, MCP6004, LM393) runs from the Nano's 3.3 V (VTG) pin, so a single header connection carries the whole analog supply. During integration this feed was open on my board, and I had to power the photoresistor from a Nano GPIO pin and bypass the op-amp stage until it was repaired. In V2.0 the analog section would have its own 3.3 V LDO (for example an MCP1700-3302E) fed from the 5 V rail, with a test point and a power-good LED on it, so a bad Nano header connection cannot take the sensor down.</p>
+<p>Every analog part (photoresistor divider, MCP6004, LM393) runs from the Nano's 3.3 V (VTG) pin, so a single header connection carries the whole analog supply. During integration this feed was open on my board, and I had to power the photoresistor from a Nano GPIO pin and bypass the op-amp stage until it was repaired. With the Board B 3.3 V LDO from item 4, the rail would be generated on Board B itself, with its own test point and power-good LED, so a bad Nano header connection cannot take the sensor down.</p>
 <h3 id="6-add-a-pull-down-on-dose_ready">6. Add a pull-down on DOSE_READY</h3>
 <p>DOSE_READY (J1 pin 1) is an input from the hub with no pull resistor. When the ribbon is unplugged it floats and can read high, which made D4 blink as if a dose were due. The PIC18F57Q43 has internal weak pull-ups but no pull-downs, so this needs a 10 kΩ resistor to GND on the board. The same applies to any other input that comes over the ribbon.</p>
 <h3 id="7-fix-the-debug-button-footprint">7. Fix the debug button footprint</h3>
@@ -1341,12 +1341,12 @@
 </tr>
 <tr>
 <td>4</td>
-<td>Diode OR-ing on VBUS</td>
-<td>JP1 must be removed for USB</td>
+<td>Board B 3.3 V LDO driving VTG, nothing into VBUS</td>
+<td>5 V fed into VBUS; JP1 must be removed for USB (design review feedback)</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Separate 3.3 V LDO for the analog section</td>
+<td>3.3 V rail generated on Board B with test point and LED</td>
 <td>Analog supply depends on one Nano pin</td>
 </tr>
 <tr>

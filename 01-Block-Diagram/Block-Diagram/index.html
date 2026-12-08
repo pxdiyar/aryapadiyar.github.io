@@ -609,6 +609,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#response-to-external-design-review-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      Response to External Design Review feedback
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-i-structured-the-diagram" class="md-nav__link">
     <span class="md-ellipsis">
       How I structured the diagram
@@ -1137,6 +1146,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#response-to-external-design-review-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      Response to External Design Review feedback
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-i-structured-the-diagram" class="md-nav__link">
     <span class="md-ellipsis">
       How I structured the diagram
@@ -1219,6 +1237,7 @@
 </ul>
 <h2 id="block-diagram">Block Diagram</h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../individual-block-diagram.png" data-desc-position="bottom"><img alt="Board B Block Diagram" src="../individual-block-diagram.png"></a></p>
+<p><strong>Figure 1:</strong> Board B block diagram. It shows the design as drawn; on the final board the reverse-polarity diode in the input-protection block is a wire jumper because no 1N5819 was in stock (see the <a href="../../04-Schematic/schematic/">schematic</a>, Rev 4A).</p>
 <p>Source files: <a href="../block-diagram-source.zip">block diagram source (.drawio + .svg)</a>. Related pages: <a href="../../02-Component-Selection/Component-Selection/">Component Selection</a> · <a href="../../04-Schematic/schematic/">Schematic</a> · <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a></p>
 <h2 id="what-changed-since-the-last-version">What changed since the last version</h2>
 <table>
@@ -1248,6 +1267,33 @@
 <tr>
 <td>Removed the power arrows</td>
 <td>Power is shown by the dashed supply-domain boxes, as the block diagram checklist requires.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="response-to-external-design-review-feedback">Response to External Design Review feedback</h2>
+<table>
+<thead>
+<tr>
+<th>Feedback</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Where is your 3.3V coming from? You only have a 5V reg."</td>
+<td>The 3.3 V block is the Curiosity Nano's on-board regulator (MIC5353 LDO, 500 mA). The L7805 makes 5 V, the Nano turns it into 3.3 V on its VTG pin, and VTG powers the PIC, the photoresistor divider, the MCP6004 and the LM393. This is now explained in <a href="../../02-Component-Selection/Component-Selection/#5-33-v-supply-for-the-pic-and-the-analog-section">Component Selection, Section 5</a>.</td>
+</tr>
+<tr>
+<td>"You have a 3.3V voltage regulator in your block diagram, which is missing in the component selection."</td>
+<td>Added as Section 5 of Component Selection, with three options compared and the reason for the choice.</td>
+</tr>
+<tr>
+<td>"VTG should be receiving 5V (not VBUS) … VBUS is output from your computer."</td>
+<td>The board was built feeding 5 V into VBUS through jumper JP1, so the Nano's own regulator makes the 3.3 V. JP1 is removed whenever the USB cable is plugged in, so the L7805 and the computer's USB 5 V are never connected together. Putting 5 V on VTG would run the PIC and every analog part at 5 V, which would push signals above the team's 3.3 V bus and require redesigning the sensor, gain and threshold resistors. The better fix, planned for <a href="../../08-Hardware-V2/Hardware-V2/">Hardware V2.0</a>, is a separate 3.3 V LDO on Board B driving VTG, so nothing is fed into VBUS.</td>
+</tr>
+<tr>
+<td>"Double check that your PIC can fully operate at 3.3V."</td>
+<td>It can: the PIC18F57Q43 is rated from 1.8 V to 5.5 V, and the final board runs at 3.3 V.</td>
 </tr>
 </tbody>
 </table>
