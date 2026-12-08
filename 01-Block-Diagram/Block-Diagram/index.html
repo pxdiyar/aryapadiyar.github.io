@@ -361,6 +361,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -581,6 +621,15 @@
   <a href="#how-it-meets-the-product-requirements" class="md-nav__link">
     <span class="md-ellipsis">
       How it meets the product requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-each-block-meets-the-teams-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      How each block meets the team's product requirements
     </span>
   </a>
   
@@ -906,6 +955,98 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -1014,6 +1155,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-each-block-meets-the-teams-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      How each block meets the team's product requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#connector-j1-hub-j2" class="md-nav__link">
     <span class="md-ellipsis">
       Connector J1 → Hub J2
@@ -1058,7 +1208,7 @@
 
 <h2 id="overview">Overview</h2>
 <p><strong>Arya Padiyar — Team 102: Automatic Pill Dispenser</strong>
-<strong>Subsystem: Board B — Cap / Lid Sensing (Rev 3, unchanged in Rev 4)</strong></p>
+<strong>Subsystem: Board B — Cap / Lid Sensing (Rev 3, unchanged in Rev 4 and the final build)</strong></p>
 <p>This block diagram shows how my subsystem, Board B, is laid out and how it connects to the team's hub board.</p>
 <ul>
 <li><strong>Power levels:</strong> A 9V wall adapter enters through a DC barrel jack, then a 500 mA fuse and a 1N5819 reverse-polarity diode. An L7805CV linear regulator steps it down to 5V, which feeds the PIC18F57Q43 Curiosity Nano's VBUS through jumper JP1. The Nano's on-board LDO supplies 3.3V (VTG) to the sensor, op-amp, comparator and all logic, so no signal can go above the PIC's 3.3V pin limit.</li>
@@ -1106,10 +1256,98 @@
 <h2 id="how-it-meets-the-product-requirements">How it meets the product requirements</h2>
 <ul>
 <li><strong>Detect when the cap is opened:</strong> the divider voltage rises sharply when light reaches the sensor. From my light-lab measurements (46.3 kΩ covered, 11.07 kΩ low light, 1.54 kΩ room light), the divider gives about 0.26 V with the cap closed and 0.86–2.37 V with the cap open on the 3.3 V rail.</li>
-<li><strong>Analog signal chain:</strong> RA0 reads the conditioned light level, so firmware can tune the open/closed threshold and flag LID_FAULT when the reading is outside the expected range (for example, stuck at the 3.3 V rail).</li>
+<li><strong>Analog signal chain:</strong> RA0 reads the conditioned light level, so firmware can set the open/closed threshold and flag LID_FAULT when the reading is outside the expected range (about 0 V for a disconnected sensor, or stuck at the 3.3 V rail).</li>
 <li><strong>Reliable digital state:</strong> the LM393 with hysteresis gives the hub a clean LID_OPEN signal without chatter at the threshold.</li>
 <li><strong>Safe logic levels:</strong> every analog part runs from 3.3 V, so nothing can exceed the PIC's pin limits.</li>
 </ul>
+<h2 id="how-each-block-meets-the-teams-product-requirements">How each block meets the team's product requirements</h2>
+<p>The team's product requirements for the dispenser come down to: know whether the user actually opened the bottle when a dose was due, report problems instead of failing silently, run reliably every day from wall power, be safe to handle and service, and work as one system with the hub over the shared ribbon cable. This table shows what each block on the diagram does toward those requirements.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>What it does</th>
+<th>Product requirement it supports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ambient light → photoresistor + R19 divider</td>
+<td>Turns "cap open / closed" into a voltage (≈ 0.26 V closed, 0.86–2.37 V open)</td>
+<td>Know when the user opens the bottle to take a dose</td>
+</tr>
+<tr>
+<td>MCP6004 amplifier (gain about VREF)</td>
+<td>Stretches the small closed/open difference across more of the ADC range</td>
+<td>Reliable detection of the cap state; meets the analog signal-chain requirement</td>
+</tr>
+<tr>
+<td>Low-pass filter (15.9 Hz)</td>
+<td>Removes light flicker and electrical noise before the ADC</td>
+<td>Reliable detection, no false "open" readings</td>
+</tr>
+<tr>
+<td>Unity-gain buffer → RA0 (ADC)</td>
+<td>Drives the ADC pin with low impedance so the reading is accurate</td>
+<td>Lets firmware measure the light level and detect sensor faults</td>
+</tr>
+<tr>
+<td>LM393 comparator with hysteresis → RB0</td>
+<td>Gives a clean open/closed signal that does not chatter at the threshold</td>
+<td>Reliable cap state; independent second check for LID_FAULT</td>
+</tr>
+<tr>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>Compares the ADC and comparator, decides open/closed and fault, drives the LEDs and the hub signals</td>
+<td>Report the cap state and any fault to the hub</td>
+</tr>
+<tr>
+<td>Lid status LED (RC5)</td>
+<td>On while the cap is open, blinks when a dose is due, strobes on a fault</td>
+<td>Prompt the user and show problems without a computer</td>
+</tr>
+<tr>
+<td>Heartbeat LED (RF2) and HEARTBEAT_B</td>
+<td>1 Hz blink on the board and to the hub</td>
+<td>Hub can tell Board B is alive and raise an alert if it stops</td>
+</tr>
+<tr>
+<td>Debug button (RD3)</td>
+<td>Re-sends the current status to the hub</td>
+<td>Testing and servicing</td>
+</tr>
+<tr>
+<td>J1 ribbon connector (DOSE_READY, LID_OPEN, LID_FAULT, HEARTBEAT_B, UART)</td>
+<td>Carries every Board B signal to and from the hub on the team pinout</td>
+<td>Work as one system with the hub and the other boards</td>
+</tr>
+<tr>
+<td>9 V barrel jack + wall adapter</td>
+<td>Continuous power from an outlet</td>
+<td>Run every day without batteries running out</td>
+</tr>
+<tr>
+<td>Fuse (and reverse-polarity protection)</td>
+<td>Limits current if something shorts</td>
+<td>Safe to use and handle</td>
+</tr>
+<tr>
+<td>L7805CV 5 V regulator → Nano VBUS (JP1)</td>
+<td>Steady 5 V from the 9 V adapter</td>
+<td>Reliable power for the whole board</td>
+</tr>
+<tr>
+<td>Nano 3.3 V (VTG) rail for all analog parts</td>
+<td>Keeps every signal at or below the PIC's 3.3 V pin limit</td>
+<td>Safe logic levels, no damage to the microcontroller</td>
+</tr>
+<tr>
+<td>Power-good LED</td>
+<td>Shows the 5 V rail is up</td>
+<td>Quick check during setup and servicing</td>
+</tr>
+</tbody>
+</table>
 <h2 id="connector-j1-hub-j2">Connector J1 → Hub J2</h2>
 <table>
 <thead>

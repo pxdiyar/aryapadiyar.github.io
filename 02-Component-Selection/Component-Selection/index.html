@@ -90,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-lid-sensor-light-sensor" class="md-skip">
+        <a href="#final-major-components" class="md-skip">
           Skip to content
         </a>
       
@@ -361,6 +361,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -588,6 +628,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final major components
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-lid-sensor-light-sensor" class="md-nav__link">
     <span class="md-ellipsis">
       1. Lid Sensor (Light Sensor)
@@ -633,9 +682,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mcc-configuration-pic18f57q43-planned" class="md-nav__link">
+  <a href="#microcontroller-configuration-final-firmware" class="md-nav__link">
     <span class="md-ellipsis">
-      MCC Configuration (PIC18F57Q43, planned)
+      Microcontroller configuration (final firmware)
     </span>
   </a>
   
@@ -906,6 +955,98 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -969,6 +1110,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final major components
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-lid-sensor-light-sensor" class="md-nav__link">
     <span class="md-ellipsis">
       1. Lid Sensor (Light Sensor)
@@ -1014,9 +1164,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mcc-configuration-pic18f57q43-planned" class="md-nav__link">
+  <a href="#microcontroller-configuration-final-firmware" class="md-nav__link">
     <span class="md-ellipsis">
-      MCC Configuration (PIC18F57Q43, planned)
+      Microcontroller configuration (final firmware)
     </span>
   </a>
   
@@ -1060,6 +1210,73 @@
 <p>Board B detects when the pill bottle cap is opened. A photoresistor under the cap sits in the dark while the cap is closed; when the cap opens, light reaches it, its resistance drops and the divider voltage rises. An MCP6004 op-amp chain conditions that voltage for the PIC's ADC, an LM393 comparator turns it into a clean open/closed signal, and a linear regulator supplies the board from an external wall supply. The microcontroller (PIC18F57Q43 Curiosity Nano) was selected by the course and is not compared here.</p>
 <blockquote>
 <p><strong>Rev 3 update (Oct 27):</strong> the lid sensor changed from a DRV5055 Hall-effect sensor + cap magnet to a photoresistor. The teaching team (Zane Reynolds, after discussing it with Dr. Nichols) recommended the photoresistor because it meets the analog-sensor requirement, works the same way (analog value into the ADC and the comparator), and does not need a magnet in the cap. It is also the sensor we already built and characterized in the Resistive Sensor Lab. The Hall sensor is kept below as Option 3 to show why it was replaced.</p>
+</blockquote>
+<h2 id="final-major-components">Final major components</h2>
+<p>These are the major components on the final Board B, as built and tested (passive components, buttons, headers and LEDs are listed in the <a href="../../03-BOM/BOM/">Bill of Materials</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Part</th>
+<th>Manufacturer</th>
+<th>Part number</th>
+<th>Why it was chosen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>Microchip</td>
+<td>DM164150</td>
+<td>Course-selected; ADC, UART and GPIO for every Board B signal</td>
+</tr>
+<tr>
+<td>Lid (light) sensor</td>
+<td>CdS photoresistor, 5 mm, with R19 divider resistor</td>
+<td>Advanced Photonix (type)</td>
+<td>PDV-P8001</td>
+<td>Large, easy-to-detect step between cap closed and open; already characterized in the lab (Section 1)</td>
+</tr>
+<tr>
+<td>Signal conditioning (gain, filter buffer, VREF buffer)</td>
+<td>Quad rail-to-rail op-amp</td>
+<td>Microchip</td>
+<td>MCP6004-I/P</td>
+<td>Rail-to-rail on 3.3 V, four channels in one DIP-14</td>
+</tr>
+<tr>
+<td>Comparator</td>
+<td>Dual voltage comparator</td>
+<td>Texas Instruments</td>
+<td>LM393P</td>
+<td>Clean digital open/closed signal at a safe 3.3 V logic level (Section 2)</td>
+</tr>
+<tr>
+<td>5 V regulator</td>
+<td>Linear regulator, TO-220</td>
+<td>STMicroelectronics</td>
+<td>L7805CV</td>
+<td>Cheap, robust, runs cool at Board B's current (Section 3)</td>
+</tr>
+<tr>
+<td>Power source</td>
+<td>9 V 1 A regulated wall adapter</td>
+<td>Adafruit</td>
+<td>63</td>
+<td>Always-on power for a dispenser that sits on a counter (Section 4)</td>
+</tr>
+<tr>
+<td>DC input jack</td>
+<td>Barrel jack, 5.5/2.1 mm</td>
+<td>Same Sky</td>
+<td>PJ-102AH</td>
+<td>Mates with the adapter plug</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Final build update (Dec 2026):</strong> the component choices did not change after the Rev 3 sensor switch. The only substitutions during assembly were passive values and the fuse holder, listed on the <a href="../../04-Schematic/schematic/">schematic</a> page (Rev 4A, as built). The planned MCC table below has been replaced with the configuration the final firmware actually uses.</p>
 </blockquote>
 <hr>
 <h2 id="1-lid-sensor-light-sensor">1. Lid Sensor (Light Sensor)</h2>
@@ -1113,7 +1330,7 @@
 </tbody>
 </table>
 <p><strong>Choice:</strong> Option 1: CdS photoresistor (light-lab part) with a 3.9 kΩ divider resistor</p>
-<p><strong>Rationale:</strong> The photoresistor gives the biggest, cleanest signal for the least hardware. We already measured it, so R19 was chosen from real data: the geometric mean of the low-light and room-light readings, √(11.07k × 1.54k) ≈ 4.1 kΩ, rounded to the standard 3.9 kΩ, which gives the widest voltage swing between those two conditions. With the cap closed the divider sits at 0.26 V, and any normal room light pushes it to 0.86 V or more, so a 0.54 V comparator threshold has margin on both sides. The phototransistor would need an extra current-to-voltage stage, and the Hall sensor needs a magnet in the cap, which is the main reason the teaching team recommended the switch. The one weakness, a dark room, is covered in firmware: if the cap is reported closed for a full dose window while DOSE_READY is active, Board B raises LID_FAULT so the hub can still alert the user.</p>
+<p><strong>Rationale:</strong> The photoresistor gives the biggest, cleanest signal for the least hardware. We already measured it, so R19 was chosen from real data: the geometric mean of the low-light and room-light readings, √(11.07k × 1.54k) ≈ 4.1 kΩ, rounded to the standard 3.9 kΩ, which gives the widest voltage swing between those two conditions. With the cap closed the divider sits at 0.26 V, and any normal room light pushes it to 0.86 V or more, so a 0.54 V comparator threshold has margin on both sides. The phototransistor would need an extra current-to-voltage stage, and the Hall sensor needs a magnet in the cap, which is the main reason the teaching team recommended the switch. The one weakness is a dark room, where the cap reads closed even when it is open. The final firmware flags LID_FAULT when the sensor is disconnected or stuck at a rail, and the hub keeps track of the dose window and alerts the user if the cap was never opened. A small LED inside the bottle neck would remove the weakness completely; it is on the <a href="../../08-Hardware-V2/Hardware-V2/">Hardware V2.0</a> list.</p>
 <hr>
 <h2 id="2-comparator">2. Comparator</h2>
 <p><strong>Subsystem: Board B – Cap / Lid Sensing</strong></p>
@@ -1354,7 +1571,7 @@
 </tr>
 <tr>
 <td>RC3</td>
-<td>UART1 RX</td>
+<td>UART1 RX (weak pull-up)</td>
 <td>Input</td>
 <td>Hub J2</td>
 <td>UART_RX (Hub → Board B)</td>
@@ -1375,6 +1592,22 @@
 <td>Hub J2</td>
 <td>UART_TX (Board B → Hub)</td>
 <td>7</td>
+</tr>
+<tr>
+<td>RF3</td>
+<td>Digital output</td>
+<td>Output</td>
+<td>Nano on-board LED0 (active low)</td>
+<td>Debug, mirrors D4</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RF0 / RF1</td>
+<td>UART3 TX / RX</td>
+<td>Output / Input</td>
+<td>Nano on-board USB debugger (virtual COM port)</td>
+<td>Debug serial</td>
+<td>—</td>
 </tr>
 <tr>
 <td>VBUS</td>
@@ -1403,12 +1636,12 @@
 </tbody>
 </table>
 <p>J1 pin 6 is spare.</p>
-<h2 id="mcc-configuration-pic18f57q43-planned">MCC Configuration (PIC18F57Q43, planned)</h2>
-<p>Planned MPLAB Code Configurator (MCC) setup for every microcontroller peripheral and pin Board B uses. MCC screenshots will replace this table once the firmware project is built.</p>
+<h2 id="microcontroller-configuration-final-firmware">Microcontroller configuration (final firmware)</h2>
+<p>The final firmware (<a href="../../07-Microcontroller-Code/microcontroller-code/">v3</a>) is written directly against the PIC registers instead of MCC, so this table lists the register-level setup it uses for every peripheral and pin. Each row is the setting MCC would generate for the same module.</p>
 <table>
 <thead>
 <tr>
-<th>MCC module</th>
+<th>Module</th>
 <th>Setting</th>
 <th>Pins</th>
 <th>Purpose</th>
@@ -1416,46 +1649,46 @@
 </thead>
 <tbody>
 <tr>
-<td>Clock Control</td>
-<td>HFINTOSC, 64 MHz</td>
+<td>Oscillator</td>
+<td>HFINTOSC, 64 MHz (<code>RSTOSC = HFINTOSC_64MHZ</code>)</td>
 <td>—</td>
 <td>System clock</td>
 </tr>
 <tr>
 <td>ADCC</td>
-<td>Single-ended, right-justified result, FRC clock, VDD reference</td>
-<td>RA0 (ANA0)</td>
-<td>Reads the conditioned light level</td>
+<td>Single-ended, 12-bit, right-justified, FRC clock, VDD (3.3 V) reference, channel ANA0</td>
+<td>RA0</td>
+<td>Reads the conditioned light level every 10 ms</td>
 </tr>
 <tr>
-<td>Pin Manager: digital inputs</td>
-<td>Input, digital, RD3 weak pull-up off (external 10k)</td>
+<td>GPIO inputs</td>
+<td>Digital input (ANSEL = 0, TRIS = 1); external 10 kΩ pull-ups on RB0 and RD3</td>
 <td>RB0, RD0, RD3</td>
 <td>Comparator output, DOSE_READY from the hub, debug button</td>
 </tr>
 <tr>
-<td>Pin Manager: digital outputs</td>
-<td>Output, push-pull, start low</td>
-<td>RC5, RF2, RD1, RD2, RD4</td>
-<td>Lid LED, heartbeat LED, LID_OPEN, LID_FAULT, HEARTBEAT_B</td>
+<td>GPIO outputs</td>
+<td>Digital output, push-pull, start low (LED0 starts high, active low)</td>
+<td>RC5, RF2, RF3, RD1, RD2, RD4</td>
+<td>Lid LED, heartbeat LED, Nano LED0, LID_OPEN, LID_FAULT, HEARTBEAT_B</td>
 </tr>
 <tr>
-<td>UART1</td>
-<td>9600 baud, 8-N-1, TX and RX enabled</td>
-<td>RC2 (TX1), RC3 (RX1)</td>
-<td>Serial link to the hub</td>
+<td>UART1 (hub)</td>
+<td>9600 baud, 8-N-1, TX and RX on; PPS: RC2 → U1TX, U1RX ← RC3; weak pull-up on RC3</td>
+<td>RC2 (J1 pin 7), RC3 (J1 pin 4)</td>
+<td><code>LID:x</code> / <code>FAULT:x</code> messages to the hub, <code>?</code> status requests from the hub</td>
 </tr>
 <tr>
-<td>TMR0</td>
-<td>1 ms periodic interrupt</td>
+<td>UART3 (debug)</td>
+<td>9600 baud, 8-N-1; PPS: RF0 → U3TX, U3RX ← RF1</td>
+<td>RF0, RF1</td>
+<td>Status line over the Nano's USB serial port</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>1 ms main loop (<code>__delay_ms(1)</code>), no interrupts; UART output buffered and sent one byte per loop</td>
 <td>—</td>
-<td>Debounce, heartbeat timing, dose-window timeout</td>
-</tr>
-<tr>
-<td>Interrupt Manager</td>
-<td>Global + peripheral interrupts on; TMR0 and UART1 RX</td>
-<td>—</td>
-<td>Event handling</td>
+<td>Debounce, 1 Hz heartbeat, fault timers</td>
 </tr>
 </tbody>
 </table>
@@ -1478,7 +1711,7 @@
 </tr>
 <tr>
 <td>Flag a fault</td>
-<td>Firmware compares the ADC reading with the comparator state and the dose window and drives LID_FAULT</td>
+<td>Firmware compares the ADC reading with the comparator state and checks for a disconnected or stuck sensor, then drives LID_FAULT</td>
 </tr>
 <tr>
 <td>Safe logic levels</td>
@@ -1486,7 +1719,7 @@
 </tr>
 <tr>
 <td>Reliable, always-on power</td>
-<td>9 V wall adapter → fuse + reverse diode → L7805CV → 5 V VBUS; see the <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a></td>
+<td>9 V wall adapter → fuse → L7805CV → 5 V VBUS; see the <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a></td>
 </tr>
 <tr>
 <td>Team communication</td>

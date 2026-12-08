@@ -359,6 +359,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="Appendix/" class="md-tabs__link">
           
   
@@ -852,6 +892,98 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -987,18 +1119,21 @@ as part of<br>
 <font size="8">Automatic Pill Dispenser</font><br>
 for<br>
 <font size="5">Team 102</font><br><p></p>
-<p><b>Submission: October 28, 2026 (External Design Review)</b>
+<p><b>Submission: December 7, 2026 (Final Documentation)</b>
 </p></center><p></p>
 <h2 id="introduction">Introduction</h2>
-<p>This datasheet documents <strong>Board B: Cap / Lid Sensing</strong>, my subsystem of Team 102's Automatic Pill Dispenser for EGR 304 (Embedded Systems Design) at Arizona State University. It collects the block diagram, component selection, bill of materials, schematic and power budget for the board, so a reader can see what the board does, why each part was chosen, and how it connects to the rest of the dispenser.</p>
+<p>This datasheet documents <strong>Board B: Cap / Lid Sensing</strong>, my subsystem of Team 102's Automatic Pill Dispenser for EGR 304 (Embedded Systems Design) at Arizona State University. It collects the block diagram, component selection, bill of materials, schematic, power budget, PCB, firmware and a Version 2.0 plan for the board, so a reader can see what the board does, why each part was chosen, and how it connects to the rest of the dispenser.</p>
 <h3 id="project-summary">Project Summary</h3>
-<p>Missed doses and accidental double doses are a common problem for people managing daily medication. Team 102 (Arya Padiyar, Natalia Diaz, Samandar Kholmuminov and Taylor Calli) is building an automatic pill dispenser that presents the right dose at the right time and makes it hard to take an extra or early dose. A central hub board coordinates four subsystem boards, each built around a PIC18F57Q43 Curiosity Nano with its own sensor or actuator and analog signal chain: a carousel drive with jam detection, optical dose-confirmation sensing, audible alerts, and lid sensing. The boards share data over an 8-pin ribbon cable.</p>
+<p>Missed doses and accidental double doses are a common problem for people managing daily medication. Team 102 (Arya Padiyar, Natalia Diaz, Samandar Kholmuminov and Taylor Callo) is building an automatic pill dispenser that presents the right dose at the right time and makes it hard to take an extra or early dose. A central hub board coordinates four subsystem boards, each built around a PIC18F57Q43 Curiosity Nano with its own sensor or actuator and analog signal chain: a carousel drive with jam detection, optical dose-confirmation sensing, audible alerts, and lid sensing. The boards share data over an 8-pin ribbon cable.</p>
 <h3 id="my-contribution">My Contribution</h3>
 <p>I designed <strong>Board B</strong>, which tells the hub when the pill bottle cap is opened. A photoresistor under the cap is dark while the cap is closed; when the cap opens, light reaches it and the divider voltage rises. An MCP6004 op-amp chain amplifies and filters that signal for the PIC's ADC, and an LM393 comparator gives a clean open/closed signal. Board B reports LID_OPEN, LID_FAULT and a heartbeat to the hub, receives DOSE_READY, and also has a UART link. It runs from a 9 V wall adapter through an L7805CV regulator.</p>
 <blockquote>
 <p><strong>Rev 3 (October 27, 2026):</strong> on the teaching team's recommendation, the original Hall-effect sensor and cap magnet were replaced by a photoresistor. Every page below has been updated to match.</p>
 <p><strong>Rev 4 (November 9, 2026):</strong> every part now has a footprint from my <code>AP_Footprints</code> library, and the board is laid out as a 2-layer PCB. See the <a href="06-PCB-Design/PCB-Design/">PCB Design</a> page.</p>
+<p><strong>Final (December 7, 2026):</strong> the board was assembled (Rev 4A, as built), verified, and integrated with the hub. This version adds the final firmware (v3), the <a href="08-Hardware-V2/Hardware-V2/">Hardware V2.0</a> page and a <a href="09-Resources/Resources/">Resources</a> page, and updates every page to the final design.</p>
 </blockquote>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="06-PCB-Design/BoardB_Assembled.jpg" data-desc-position="bottom"><img alt="Assembled Board B PCB" src="06-PCB-Design/BoardB_Assembled.jpg" width="500"></a>
+<strong>Figure 1:</strong> The final, assembled Board B.</p>
 <h2 id="datasheet-pages">Datasheet Pages</h2>
 <table>
 <thead>
@@ -1034,7 +1169,15 @@ for<br>
 </tr>
 <tr>
 <td><a href="07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a></td>
-<td>Firmware used to verify the subsystem hardware, with the packaged MPLAB X project</td>
+<td>Final firmware (v3), with the packaged MPLAB X project</td>
+</tr>
+<tr>
+<td><a href="08-Hardware-V2/Hardware-V2/">Hardware V2.0</a></td>
+<td>What I would change in a second version of the board, and why</td>
+</tr>
+<tr>
+<td><a href="09-Resources/Resources/">Resources</a></td>
+<td>Final MPLAB X project, KiCad project, Gerbers and other downloads</td>
 </tr>
 <tr>
 <td><a href="Appendix/">Appendix</a></td>

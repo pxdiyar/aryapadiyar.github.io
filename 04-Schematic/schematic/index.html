@@ -361,6 +361,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -915,6 +955,98 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -1398,8 +1530,8 @@
 <td>R18/R19 → U2A gain about VREF → R4/C7 15.9 Hz low-pass → U2B buffer → RA0</td>
 </tr>
 <tr>
-<td>Detect a problem (sensor unplugged, dark room, cap never opened during a dose)</td>
-<td>Firmware compares the ADC level, comparator state and DOSE_READY and drives LID_FAULT on pin 3</td>
+<td>Detect a problem (sensor unplugged, sensor stuck, comparator and ADC disagree)</td>
+<td>Firmware compares the ADC level with the comparator state and checks for a reading at 0 V or the 3.3 V rail, then drives LID_FAULT on pin 3</td>
 </tr>
 <tr>
 <td>Work with the rest of the dispenser</td>
@@ -1416,7 +1548,11 @@
 </tbody>
 </table>
 <h2 id="resources">Resources</h2>
-<p>The Rev 4A (as built) schematic as a PDF download is available <a href="../BoardB_LidSensor_Schematic.pdf"><em>here</em></a>. The KiCad project files (schematic, PCB and the custom <code>AP_Symbols</code> and <code>AP_Footprints</code> libraries) are on the <a href="../../06-PCB-Design/PCB-Design/">PCB Design</a> page.</p>
+<ul>
+<li>High-resolution PDF of the Rev 4A (as built) schematic: <a href="../BoardB_LidSensor_Schematic.pdf"><em>here</em></a></li>
+<li>Zip of the KiCad ECAD project (schematic, PCB and the custom <code>AP_Symbols</code> and <code>AP_Footprints</code> libraries), Rev 4A as built: <a href="../../06-PCB-Design/AryaPadiyar_BoardB_PCB_Project.zip"><em>here</em></a></li>
+</ul>
+<p>Improvements for a second version of this schematic are on the <a href="../../08-Hardware-V2/Hardware-V2/">Hardware V2.0</a> page.</p>
 
 
 

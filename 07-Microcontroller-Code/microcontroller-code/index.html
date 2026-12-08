@@ -15,7 +15,7 @@
         <link rel="prev" href="../../06-PCB-Design/PCB-Design/">
       
       
-        <link rel="next" href="../../Appendix/">
+        <link rel="next" href="../../08-Hardware-V2/Hardware-V2/">
       
       
       <link rel="icon" href="../../static/logo304.png">
@@ -347,6 +347,46 @@
     
   
   07 Microcontroller Code
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
 
         </a>
       </li>
@@ -827,9 +867,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-code-verifies" class="md-nav__link">
+  <a href="#what-changed-since-the-hardware-verification-firmware" class="md-nav__link">
     <span class="md-ellipsis">
-      What the code verifies
+      What changed since the hardware-verification firmware
     </span>
   </a>
   
@@ -873,6 +913,98 @@
             
           </ul>
         </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
       
     </li>
   
@@ -960,9 +1092,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-code-verifies" class="md-nav__link">
+  <a href="#what-changed-since-the-hardware-verification-firmware" class="md-nav__link">
     <span class="md-ellipsis">
-      What the code verifies
+      What changed since the hardware-verification firmware
     </span>
   </a>
   
@@ -1020,51 +1152,51 @@
 
   <h1>Microcontroller Code</h1>
 
-<p><strong>Arya Padiyar | Team 102 | Board B: Cap / Lid Sensing | Rev 4A (as built)</strong></p>
+<p><strong>Arya Padiyar | Team 102 | Board B: Cap / Lid Sensing | Firmware v3 (final)</strong></p>
 <h2 id="overview">Overview</h2>
-<p>This is the firmware I used to verify the Board B hardware for the Subsystem Hardware Verification assignment. It runs on the PIC18F57Q43 Curiosity Nano plugged into my Board B PCB, and it was built in MPLAB X IDE v6.35 with XC8 v3.10 and programmed over USB through the Nano's on-board debugger.</p>
-<p>The code is written directly against the PIC registers (no MCC), so every pin and peripheral setting is visible in <code>main.c</code>.</p>
-<p><strong>Download:</strong> <a href="../AryaPadiyar_BoardB_Firmware.zip">MPLAB X project (packaged .zip)</a></p>
-<h2 id="what-the-code-verifies">What the code verifies</h2>
+<p>This is the final Board B firmware. It runs on the PIC18F57Q43 Curiosity Nano plugged into my Board B PCB, built in MPLAB X IDE with XC8 and programmed over USB through the Nano's on-board debugger. It is written directly against the PIC registers (no MCC), so every pin and peripheral setting is visible in <code>main.c</code>.</p>
+<p>Every pin and signal in the code matches the <a href="../../01-Block-Diagram/Block-Diagram/">block diagram</a> and the <a href="../../04-Schematic/schematic/">schematic</a> pin table, including the J1 ribbon pinout to the hub.</p>
+<p><strong>Download:</strong> <a href="../AryaPadiyar_BoardB_Firmware_v3.zip">final MPLAB X project, firmware v3 (.zip)</a> · earlier hardware-verification version: <a href="../AryaPadiyar_BoardB_Firmware.zip">v1 (.zip)</a></p>
+<h2 id="what-changed-since-the-hardware-verification-firmware">What changed since the hardware-verification firmware</h2>
 <table>
 <thead>
 <tr>
-<th>Verification item</th>
-<th>How it is shown</th>
+<th>Change</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Microcontroller programmability</td>
-<td>The project builds and programs over USB from MPLAB X ("Make and Program Device")</td>
+<td>Uses the debug button SW1 (RD3): a press re-sends <code>LID:x</code> and <code>FAULT:x</code> to the hub</td>
+<td>SW1 is on the block diagram but v1 ignored it. If SW1 reads pressed for more than 3 s (as it did on my board, where it is rotated on its footprint) it is treated as stuck and ignored until released</td>
 </tr>
 <tr>
-<td>Board is running</td>
-<td>Yellow heartbeat LED D3 (RF2) and HEARTBEAT_B (RD4, ribbon pin 5) toggle at 1 Hz</td>
+<td>Reads UART1 RX from the hub (RC3, J1 pin 4): <code>?</code> asks Board B for its status</td>
+<td>UART_RX is on the block diagram but v1 never read it</td>
 </tr>
 <tr>
-<td>LEDs work</td>
-<td>Power-up self test: D3, D4 and the Nano's LED0 all turn on for 1 s</td>
+<td>D4 blinks at 4 Hz while DOSE_READY is high and the cap is still closed</td>
+<td>Tells the user to open the cap when the hub says a dose is due (added with Taylor for the hub integration)</td>
 </tr>
 <tr>
-<td>Pre-amplified sensor signal</td>
-<td>Photoresistor divider (LDR_OUT) measured with a DMM: dark vs. light</td>
+<td>D4 strobes at 10 Hz on any fault</td>
+<td>The fault is visible on the board without a serial terminal</td>
 </tr>
 <tr>
-<td>Post-amplified signal</td>
-<td>MCP6004 buffer output (BUF_OUT / ADC_IN) measured with a DMM</td>
+<td>New fault: ADC stuck at the 3.3 V rail for 5 s</td>
+<td>The block diagram lists this case; it catches a shorted sensor or a failed op-amp stage</td>
 </tr>
 <tr>
-<td>Microcontroller reads the amplified signal</td>
-<td>ADC on RA0 (ANA0) converts the light level to mV and prints it over the Nano's USB serial port every 0.5 s</td>
+<td>Weak pull-up on UART1 RX</td>
+<td>Keeps the line idle (high) when the ribbon is unplugged so noise is not read as data</td>
 </tr>
 <tr>
-<td>Comparator</td>
-<td>LM393 output read on RB0 and cross-checked against the ADC reading</td>
+<td>Buffered UART output</td>
+<td>Serial messages are queued and sent one byte per 1 ms loop, so printing never stalls the loop and the heartbeat stays at exactly 1 Hz</td>
 </tr>
 <tr>
-<td>Ribbon GPIO (hub link)</td>
-<td>LID_OPEN (RD1, pin 2), LID_FAULT (RD2, pin 3) and HEARTBEAT_B (RD4, pin 5) are driven; DOSE_READY (RD0, pin 1) is read and printed; UART1 (RC2 TX pin 7, RC3 RX pin 4) sends <code>LID:x</code> and <code>FAULT:x</code> messages; pin 8 is ground</td>
+<td><code>BENCH_BYPASS</code> build option (default 0)</td>
+<td>During integration the op-amp stage was temporarily bypassed. Setting this to 1 builds the version used with that rework; 0 builds for the board as designed, which is how it is now</td>
 </tr>
 </tbody>
 </table>
@@ -1117,7 +1249,7 @@
 </tr>
 <tr>
 <td>RC3</td>
-<td>UART1 RX</td>
+<td>UART1 RX (weak pull-up)</td>
 <td>UART_RX from hub</td>
 <td>4</td>
 </tr>
@@ -1128,6 +1260,12 @@
 <td>5</td>
 </tr>
 <tr>
+<td>—</td>
+<td>—</td>
+<td>spare</td>
+<td>6</td>
+</tr>
+<tr>
 <td>RC2</td>
 <td>UART1 TX</td>
 <td>UART_TX to hub</td>
@@ -1136,7 +1274,7 @@
 <tr>
 <td>RC5</td>
 <td>Out</td>
-<td>D4 red lid LED</td>
+<td>D4 red lid status LED</td>
 <td>—</td>
 </tr>
 <tr>
@@ -1148,7 +1286,7 @@
 <tr>
 <td>RF3</td>
 <td>Out</td>
-<td>Nano LED0 (active low), debug</td>
+<td>Nano LED0 (active low), mirrors D4</td>
 <td>—</td>
 </tr>
 <tr>
@@ -1165,56 +1303,78 @@
 </tr>
 </tbody>
 </table>
-<p>Clock: internal HFINTOSC at 64 MHz. ADC: 12-bit, FRC clock, VDD reference, right-justified. UART1 and UART3: 9600 baud, 8-N-1.</p>
+<p>Clock: internal HFINTOSC at 64 MHz. ADC: 12-bit, FRC clock, VDD (3.3 V) reference, right-justified. UART1 and UART3: 9600 baud, 8-N-1.</p>
 <h2 id="how-it-works">How it works</h2>
 <ol>
 <li><strong>Self test:</strong> at power-up D3, D4 and LED0 light together for 1 second.</li>
-<li><strong>Main loop (every 10 ms):</strong><ul>
-<li>reads the light level on RA0 and converts it to millivolts;</li>
-<li>decides whether the cap is open from the light level, with hysteresis (open above 650 mV, closed below 500 mV), confirmed over 20 ms so it cannot flicker;</li>
-<li>reads the LM393 comparator on RB0 as a second, independent check;</li>
-<li>drives D4 and LID_OPEN high while the cap is open, and flashes the Nano's LED0 as a debug indicator while open;</li>
-<li>raises LID_FAULT if the comparator disagrees with the light reading for more than 1 second, or if the light reading is about 0 V (sensor disconnected);</li>
-<li>toggles the D3 heartbeat and HEARTBEAT_B at 1 Hz;</li>
-<li>sends <code>LID:0/1</code> and <code>FAULT:0/1</code> to the hub over UART1 whenever they change;</li>
-<li>prints a status line in this format over the Nano's USB serial port every 0.5 s (view it in MPLAB Data Visualizer at 9600 baud):</li>
-</ul>
-</li>
+<li><strong>Every 10 ms</strong> the ADC reads the light level on RA0. The cap is called open above 650 mV and closed below 500 mV (hysteresis), confirmed over 20 ms. These thresholds bracket the LM393's trip point (about 0.64 V at the ADC after the ×1.33 gain stage).</li>
+<li><strong>LID_FAULT</strong> goes high if the LM393 output (RB0) disagrees with the ADC for more than 1 s, if the reading is about 0 V for 100 ms (photoresistor unplugged), or if it sits at the 3.3 V rail for 5 s.</li>
+<li><strong>Outputs:</strong> LID_OPEN follows the cap. D3 and HEARTBEAT_B toggle at 1 Hz. D4 strobes at 10 Hz on a fault, is solid on while the cap is open, blinks at 4 Hz while a dose is due and the cap is still closed, and is off otherwise.</li>
+<li><strong>Hub messages:</strong> <code>LID:0/1</code> and <code>FAULT:0/1</code> are sent on UART1 whenever they change, when the hub sends <code>?</code>, and when SW1 is pressed.</li>
+<li><strong>Debug:</strong> a status line is printed over the Nano's USB serial port every 0.5 s (MPLAB Data Visualizer, 9600 baud):</li>
 </ol>
-<div class="highlight"><pre><span></span><code>light=&lt;mV&gt; mV  lid=OPEN|CLOSED  fault=&lt;0|1&gt;  btn=&lt;0|1&gt;  dose=&lt;0|1&gt;
+<div class="highlight"><pre><span></span><code>light=&lt;mV&gt; mV lid=OPEN|CLOSED cmp=&lt;0|1&gt; fault=&lt;0|1&gt; dose=&lt;0|1&gt; btn=&lt;0|1&gt; rx=&lt;0|1&gt;
 </code></pre></div>
-<p><strong>Note on SW1:</strong> on my assembled board the PIC reads the debug button as permanently pressed (most likely SW1 is rotated 90° on its footprint). The firmware therefore ignores SW1 for now; it still prints its state (<code>btn=</code>) for debugging.</p>
 <h2 id="source-code-mainc">Source code (main.c)</h2>
 <div class="highlight"><pre><span></span><code><span class="cm">/*</span>
-<span class="cm"> * Board B - Cap / Lid Sensing   |   Team 102, EGR 304</span>
-<span class="cm"> * PIC18F57Q43 Curiosity Nano, XC8 (no MCC)</span>
+<span class="cm"> * Board B - Cap / Lid Sensing   |   Team 102, EGR 304   |   Arya Padiyar</span>
+<span class="cm"> * PIC18F57Q43 Curiosity Nano, MPLAB X + XC8 (no MCC)</span>
+<span class="cm"> * Firmware v3 - matches the Board B block diagram (Rev 3/4) and schematic Rev 4A</span>
 <span class="cm"> *</span>
-<span class="cm"> * Pins (from the Board B schematic pin table):</span>
-<span class="cm"> *   RA0  in   ADC_IN       buffered, filtered light level (MCP6004 U2B)</span>
+<span class="cm"> * Signal path (block diagram, top row):</span>
+<span class="cm"> *   light -&gt; photoresistor R18 / R19 divider (LDR_OUT)</span>
+<span class="cm"> *         -&gt; MCP6004 gain about VREF -&gt; 15.9 Hz low-pass -&gt; buffer -&gt; RA0 (ADC)</span>
+<span class="cm"> *         -&gt; LM393 comparator (with hysteresis)            -&gt; RB0 (digital)</span>
+<span class="cm"> *</span>
+<span class="cm"> * Pins (block diagram + schematic pin table):</span>
+<span class="cm"> *   RA0  in   ADC_IN       buffered, filtered light level (U2B)</span>
 <span class="cm"> *   RB0  in   CMP_OUT      LM393 output, 10k pull-up, 1 = cap open</span>
 <span class="cm"> *   RD3  in   BTN_DBG      debug button SW1, 10k pull-up, 0 = pressed</span>
-<span class="cm"> *   RD0  in   DOSE_READY   from hub (J1 pin 1)</span>
-<span class="cm"> *   RC5  out  LED_LID      red lid LED D4</span>
+<span class="cm"> *   RC5  out  LED_LID      red lid status LED D4</span>
 <span class="cm"> *   RF2  out  LED_DBG      yellow heartbeat LED D3</span>
-<span class="cm"> *   RD1  out  LID_OPEN     to hub (J1 pin 2)</span>
-<span class="cm"> *   RD2  out  LID_FAULT    to hub (J1 pin 3)</span>
-<span class="cm"> *   RD4  out  HEARTBEAT_B  to hub (J1 pin 5)</span>
-<span class="cm"> *   RC2/RC3   UART1 TX/RX  to hub (J1 pins 7/4), 9600 8-N-1</span>
-<span class="cm"> *   RF0/RF1   UART3 TX/RX  Nano USB serial (debug), 9600 8-N-1</span>
-<span class="cm"> *   RF3  out  Nano LED0    (active low) debug: flashes while cap open</span>
+<span class="cm"> *   J1 ribbon to hub J2:</span>
+<span class="cm"> *   RD0  in   DOSE_READY   J1 pin 1  (hub -&gt; B)</span>
+<span class="cm"> *   RD1  out  LID_OPEN     J1 pin 2  (B -&gt; hub)</span>
+<span class="cm"> *   RD2  out  LID_FAULT    J1 pin 3  (B -&gt; hub)</span>
+<span class="cm"> *   RC3  in   UART_RX      J1 pin 4  (UART1 RX, hub -&gt; B)</span>
+<span class="cm"> *   RD4  out  HEARTBEAT_B  J1 pin 5  (B -&gt; hub)</span>
+<span class="cm"> *   --        spare        J1 pin 6</span>
+<span class="cm"> *   RC2  out  UART_TX      J1 pin 7  (UART1 TX, B -&gt; hub)</span>
+<span class="cm"> *   GND                    J1 pin 8</span>
+<span class="cm"> *   Nano-only debug (not on the block diagram, on the Nano itself):</span>
+<span class="cm"> *   RF0/RF1   UART3 TX/RX  Nano USB virtual COM port, 9600 8-N-1</span>
+<span class="cm"> *   RF3  out  Nano LED0    (active low) mirrors D4</span>
 <span class="cm"> *</span>
 <span class="cm"> * Behaviour:</span>
 <span class="cm"> *   Power-up self test: D3 + D4 + LED0 on together for 1 s.</span>
-<span class="cm"> *   D3 / HEARTBEAT_B: 1 Hz heartbeat (on 0.5 s, off 0.5 s).</span>
-<span class="cm"> *   Lid state = light reading on RA0 with hysteresis (open &gt; 650 mV,</span>
-<span class="cm"> *              closed &lt; 500 mV), confirmed over 20 ms. Fast response.</span>
-<span class="cm"> *   Nano LED0: flashes fast (debug) while the cap is open, off when closed.</span>
-<span class="cm"> *   D4 + LID_OPEN: on while the cap is open.</span>
-<span class="cm"> *   LID_FAULT: on if the comparator disagrees with the ADC for &gt; 1 s,</span>
-<span class="cm"> *              or if the light reading is ~0 V (sensor disconnected).</span>
-<span class="cm"> *   SW1: ignored for now (reads as always pressed on this board).</span>
-<span class="cm"> *   Hub UART1: sends "LID:0"/"LID:1" on every change and "FAULT:x".</span>
-<span class="cm"> *   Debug UART3: prints a status line every 0.5 s.</span>
+<span class="cm"> *   D3 + HEARTBEAT_B: 1 Hz heartbeat (0.5 s on / 0.5 s off).</span>
+<span class="cm"> *   Lid state: ADC on RA0 with hysteresis (open &gt; 650 mV, closed &lt; 500 mV),</span>
+<span class="cm"> *              confirmed over 20 ms.</span>
+<span class="cm"> *   LID_OPEN (pin 2) high while the cap is open.</span>
+<span class="cm"> *   LID_FAULT (pin 3) high if any of:</span>
+<span class="cm"> *      - comparator (RB0) disagrees with the ADC for &gt; 1 s</span>
+<span class="cm"> *      - ADC ~0 V for 100 ms  (photoresistor unplugged / open)</span>
+<span class="cm"> *      - ADC stuck at the 3.3 V rail for 5 s (shorted sensor / op-amp fault)</span>
+<span class="cm"> *   D4 (red): 10 Hz strobe = fault</span>
+<span class="cm"> *             solid on     = cap open</span>
+<span class="cm"> *             4 Hz blink   = hub says a dose is due (DOSE_READY) and the</span>
+<span class="cm"> *                            cap is still closed: "open the lid"</span>
+<span class="cm"> *             off          = cap closed, nothing due</span>
+<span class="cm"> *   UART1 to hub (pin 7): "LID:0/1" and "FAULT:0/1" on every change.</span>
+<span class="cm"> *   UART1 from hub (pin 4): '?' -&gt; board replies with LID and FAULT.</span>
+<span class="cm"> *   SW1 press: re-sends LID and FAULT to the hub and prints a status line.</span>
+<span class="cm"> *              If SW1 reads pressed for &gt; 3 s (e.g. rotated on its</span>
+<span class="cm"> *              footprint) it is treated as stuck and ignored until released.</span>
+<span class="cm"> *   Debug: status line over the Nano USB serial every 0.5 s.</span>
+<span class="cm"> *</span>
+<span class="cm"> * UART output is buffered (ring buffers drained every 1 ms), so printing</span>
+<span class="cm"> * never stalls the 1 ms loop and the heartbeat stays at exactly 1 Hz.</span>
+<span class="cm"> *</span>
+<span class="cm"> * BENCH_BYPASS: set to 1 ONLY for the reworked bench board (op-amp stage</span>
+<span class="cm"> * bypassed, photoresistor fed from RD5/RF3, JP3 removed). It uses the</span>
+<span class="cm"> * raw-divider 1500 mV threshold with inverted polarity, turns off the</span>
+<span class="cm"> * comparator cross-check and drives RD5/RF3 high as the LDR supply.</span>
+<span class="cm"> * Leave it 0 for the board as drawn in the block diagram.</span>
 <span class="cm"> */</span>
 
 <span class="cp">#pragma config FEXTOSC = OFF, RSTOSC = HFINTOSC_64MHZ</span>
@@ -1234,22 +1394,74 @@
 
 <span class="cp">#define _XTAL_FREQ 64000000UL</span>
 
-<span class="cm">/* Thresholds on the ADC (after the x1.33 gain stage) */</span>
-<span class="cp">#define MV_OPEN_SURE    700u   </span><span class="cm">/* clearly light: cap open   */</span>
-<span class="cp">#define MV_CLOSED_SURE  400u   </span><span class="cm">/* clearly dark: cap closed  */</span>
-<span class="cp">#define MV_DISCONNECTED  30u   </span><span class="cm">/* basically 0 V: sensor off */</span>
-<span class="cp">#define MV_LID_OPEN     650u   </span><span class="cm">/* ADC above this -&gt; cap open   */</span>
-<span class="cp">#define MV_LID_CLOSED   500u   </span><span class="cm">/* ADC below this -&gt; cap closed */</span>
+<span class="cm">/* ================= build option ================= */</span>
+<span class="cp">#define BENCH_BYPASS        0   </span><span class="cm">/* 0 = board as drawn, 1 = reworked bench board */</span>
 
-<span class="cp">#define TICK_MS          10u</span>
+<span class="cm">/* ================= thresholds (ADC on RA0, mV) =================</span>
+<span class="cm"> * Designed levels after the x1.33 gain stage (schematic):</span>
+<span class="cm"> *   cap closed ~0.26 V, low light ~1.06 V, room light ~3.07 V</span>
+<span class="cm"> * LM393 trips at LDR_OUT ~0.55 V, i.e. ~0.64 V at the ADC, so the</span>
+<span class="cm"> * ADC window below brackets the comparator threshold.               */</span>
+<span class="cp">#if BENCH_BYPASS</span>
+<span class="cp">#define MV_LID_OPEN       1500u</span>
+<span class="cp">#define MV_LID_CLOSED     1500u</span>
+<span class="cp">#define LID_INVERTED         1   </span><span class="cm">/* reworked divider: higher = darker */</span>
+<span class="cp">#define CMP_CHECK            0</span>
+<span class="cp">#define RAIL_CHECK           0</span>
+<span class="cp">#else</span>
+<span class="cp">#define MV_LID_OPEN        650u  </span><span class="cm">/* above -&gt; cap open   */</span>
+<span class="cp">#define MV_LID_CLOSED      500u  </span><span class="cm">/* below -&gt; cap closed */</span>
+<span class="cp">#define LID_INVERTED         0</span>
+<span class="cp">#define CMP_CHECK            1</span>
+<span class="cp">#define RAIL_CHECK           1</span>
+<span class="cp">#endif</span>
+<span class="cp">#define MV_DISCONNECTED     30u  </span><span class="cm">/* ~0 V: photoresistor unplugged    */</span>
+<span class="cp">#define MV_RAIL           3250u  </span><span class="cm">/* stuck at the 3.3 V rail           */</span>
 
-<span class="cm">/* ---------- UARTs ---------- */</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">to_hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">          </span><span class="cm">/* 0 = putch goes to USB debug, 1 = to hub */</span>
+<span class="cm">/* ================= timing (ms) ================= */</span>
+<span class="cp">#define ADC_PERIOD_MS       10u</span>
+<span class="cp">#define LID_CONFIRM_MS      20u</span>
+<span class="cp">#define CMP_FAULT_MS      1000u</span>
+<span class="cp">#define OFF_FAULT_MS       100u</span>
+<span class="cp">#define RAIL_FAULT_MS     5000u</span>
+<span class="cp">#define DOSE_CONFIRM_MS     50u</span>
+<span class="cp">#define BTN_DEBOUNCE_MS     30u</span>
+<span class="cp">#define BTN_STUCK_MS      3000u</span>
+<span class="cp">#define STATUS_PERIOD_MS   500u</span>
 
-<span class="kt">void</span><span class="w"> </span><span class="nf">putch</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
+<span class="cm">/* ================= buffered UART output ================= */</span>
+<span class="cp">#define DBG_BUF  128u</span>
+<span class="cp">#define HUB_BUF   32u</span>
+<span class="k">static</span><span class="w"> </span><span class="k">volatile</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">dbg_buf</span><span class="p">[</span><span class="n">DBG_BUF</span><span class="p">],</span><span class="w"> </span><span class="n">hub_buf</span><span class="p">[</span><span class="n">HUB_BUF</span><span class="p">];</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">dbg_head</span><span class="p">,</span><span class="w"> </span><span class="n">dbg_tail</span><span class="p">,</span><span class="w"> </span><span class="n">hub_head</span><span class="p">,</span><span class="w"> </span><span class="n">hub_tail</span><span class="p">;</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">to_hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">          </span><span class="cm">/* putch target: 0 = USB debug, 1 = hub */</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">putch</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w">                  </span><span class="cm">/* used by printf; drops if buffer full */</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">to_hub</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">U1FIFObits</span><span class="p">.</span><span class="n">TXBF</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">U1TXB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="k">else</span><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">U3FIFObits</span><span class="p">.</span><span class="n">TXBF</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">U3TXB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">to_hub</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)((</span><span class="n">hub_head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1u</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HUB_BUF</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">hub_tail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">hub_buf</span><span class="p">[</span><span class="n">hub_head</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="n">c</span><span class="p">;</span><span class="w"> </span><span class="n">hub_head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)((</span><span class="n">dbg_head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1u</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">DBG_BUF</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">dbg_tail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">dbg_buf</span><span class="p">[</span><span class="n">dbg_head</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="n">c</span><span class="p">;</span><span class="w"> </span><span class="n">dbg_head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">uart_service</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w">      </span><span class="cm">/* call every loop: moves bytes to the UARTs */</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">dbg_tail</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">dbg_head</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">U3FIFObits</span><span class="p">.</span><span class="n">TXBF</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">U3TXB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbg_buf</span><span class="p">[</span><span class="n">dbg_tail</span><span class="p">];</span>
+<span class="w">        </span><span class="n">dbg_tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)((</span><span class="n">dbg_tail</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1u</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">DBG_BUF</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">hub_tail</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">hub_head</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">U1FIFObits</span><span class="p">.</span><span class="n">TXBF</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">U1TXB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hub_buf</span><span class="p">[</span><span class="n">hub_tail</span><span class="p">];</span>
+<span class="w">        </span><span class="n">hub_tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)((</span><span class="n">hub_tail</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1u</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HUB_BUF</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">uart_flush</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">dbg_tail</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">dbg_head</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">hub_tail</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">hub_head</span><span class="p">)</span><span class="w"> </span><span class="n">uart_service</span><span class="p">();</span>
 <span class="p">}</span>
 
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">uart_init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
@@ -1257,30 +1469,31 @@
 <span class="w">    </span><span class="cm">/* UART3 -&gt; Nano USB serial: TX RF0, RX RF1 */</span>
 <span class="w">    </span><span class="n">ANSELFbits</span><span class="p">.</span><span class="n">ANSELF0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISFbits</span><span class="p">.</span><span class="n">TRISF0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="n">ANSELFbits</span><span class="p">.</span><span class="n">ANSELF1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISFbits</span><span class="p">.</span><span class="n">TRISF1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="w">    </span><span class="n">RF0PPS</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x26</span><span class="p">;</span><span class="w">          </span><span class="cm">/* U3TX */</span>
-<span class="w">    </span><span class="n">U3RXPPS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x29</span><span class="p">;</span><span class="w">          </span><span class="cm">/* RF1  */</span>
+<span class="w">    </span><span class="n">RF0PPS</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x26</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* U3TX */</span>
+<span class="w">    </span><span class="n">U3RXPPS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x29</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* RF1  */</span>
 <span class="w">    </span><span class="n">U3BRGH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">;</span><span class="w">  </span><span class="n">U3BRGL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA0</span><span class="p">;</span><span class="w">   </span><span class="cm">/* 9600 @ 64 MHz */</span>
 <span class="w">    </span><span class="n">U3CON0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x30</span><span class="p">;</span><span class="w">  </span><span class="n">U3CON2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">  </span><span class="n">U3CON1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x80</span><span class="p">;</span>
 
-<span class="w">    </span><span class="cm">/* UART1 -&gt; hub: TX RC2, RX RC3 */</span>
+<span class="w">    </span><span class="cm">/* UART1 -&gt; hub over J1: TX RC2 (pin 7), RX RC3 (pin 4) */</span>
 <span class="w">    </span><span class="n">ANSELCbits</span><span class="p">.</span><span class="n">ANSELC2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISCbits</span><span class="p">.</span><span class="n">TRISC2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="n">ANSELCbits</span><span class="p">.</span><span class="n">ANSELC3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISCbits</span><span class="p">.</span><span class="n">TRISC3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="w">    </span><span class="n">RC2PPS</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x20</span><span class="p">;</span><span class="w">          </span><span class="cm">/* U1TX */</span>
-<span class="w">    </span><span class="n">U1RXPPS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x13</span><span class="p">;</span><span class="w">          </span><span class="cm">/* RC3  */</span>
+<span class="w">    </span><span class="n">WPUCbits</span><span class="p">.</span><span class="n">WPUC3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">              </span><span class="cm">/* RX idles high if the ribbon is unplugged */</span>
+<span class="w">    </span><span class="n">RC2PPS</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x20</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* U1TX */</span>
+<span class="w">    </span><span class="n">U1RXPPS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x13</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* RC3  */</span>
 <span class="w">    </span><span class="n">U1BRGH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">;</span><span class="w">  </span><span class="n">U1BRGL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA0</span><span class="p">;</span>
 <span class="w">    </span><span class="n">U1CON0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x30</span><span class="p">;</span><span class="w">  </span><span class="n">U1CON2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">  </span><span class="n">U1CON1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x80</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="cm">/* ---------- ADC ---------- */</span>
+<span class="cm">/* ================= ADC ================= */</span>
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">adc_init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">ANSELAbits</span><span class="p">.</span><span class="n">ANSELA0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="n">TRISAbits</span><span class="p">.</span><span class="n">TRISA0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="w">    </span><span class="n">ADREF</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">           </span><span class="cm">/* VDD / VSS */</span>
-<span class="w">    </span><span class="n">ADPCH</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">           </span><span class="cm">/* ANA0 */</span>
+<span class="w">    </span><span class="n">ADREF</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">                   </span><span class="cm">/* VDD (3.3 V VTG) / VSS */</span>
+<span class="w">    </span><span class="n">ADPCH</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">                   </span><span class="cm">/* ANA0 */</span>
 <span class="w">    </span><span class="n">ADACQ</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x20</span><span class="p">;</span>
 <span class="w">    </span><span class="n">ADCON0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span>
-<span class="w">    </span><span class="n">ADCON0bits</span><span class="p">.</span><span class="n">CS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">       </span><span class="cm">/* FRC */</span>
-<span class="w">    </span><span class="n">ADCON0bits</span><span class="p">.</span><span class="n">FM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">       </span><span class="cm">/* right justified */</span>
+<span class="w">    </span><span class="n">ADCON0bits</span><span class="p">.</span><span class="n">CS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">               </span><span class="cm">/* FRC clock */</span>
+<span class="w">    </span><span class="n">ADCON0bits</span><span class="p">.</span><span class="n">FM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">               </span><span class="cm">/* right justified */</span>
 <span class="w">    </span><span class="n">ADCON0bits</span><span class="p">.</span><span class="n">ON</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="p">}</span>
 
@@ -1292,28 +1505,50 @@
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">)(((</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">raw</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3300UL</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4095UL</span><span class="p">);</span>
 <span class="p">}</span>
 
-<span class="cm">/* ---------- GPIO ---------- */</span>
+<span class="cm">/* ================= GPIO ================= */</span>
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">io_init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
+<span class="w">    </span><span class="cm">/* inputs */</span>
 <span class="w">    </span><span class="n">ANSELBbits</span><span class="p">.</span><span class="n">ANSELB0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISBbits</span><span class="p">.</span><span class="n">TRISB0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="cm">/* CMP_OUT    */</span>
 <span class="w">    </span><span class="n">ANSELDbits</span><span class="p">.</span><span class="n">ANSELD3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISDbits</span><span class="p">.</span><span class="n">TRISD3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="cm">/* SW1        */</span>
 <span class="w">    </span><span class="n">ANSELDbits</span><span class="p">.</span><span class="n">ANSELD0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISDbits</span><span class="p">.</span><span class="n">TRISD0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="cm">/* DOSE_READY */</span>
 
-<span class="w">    </span><span class="n">LATCbits</span><span class="p">.</span><span class="n">LATC5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELCbits</span><span class="p">.</span><span class="n">ANSELC5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISCbits</span><span class="p">.</span><span class="n">TRISC5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* D4 */</span>
-<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELFbits</span><span class="p">.</span><span class="n">ANSELF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISFbits</span><span class="p">.</span><span class="n">TRISF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* D3 */</span>
-<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELFbits</span><span class="p">.</span><span class="n">ANSELF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISFbits</span><span class="p">.</span><span class="n">TRISF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* LED0 off */</span>
-<span class="w">    </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELDbits</span><span class="p">.</span><span class="n">ANSELD1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISDbits</span><span class="p">.</span><span class="n">TRISD1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* LID_OPEN */</span>
-<span class="w">    </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELDbits</span><span class="p">.</span><span class="n">ANSELD2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISDbits</span><span class="p">.</span><span class="n">TRISD2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* LID_FAULT */</span>
+<span class="w">    </span><span class="cm">/* outputs */</span>
+<span class="w">    </span><span class="n">LATCbits</span><span class="p">.</span><span class="n">LATC5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELCbits</span><span class="p">.</span><span class="n">ANSELC5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISCbits</span><span class="p">.</span><span class="n">TRISC5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* D4          */</span>
+<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELFbits</span><span class="p">.</span><span class="n">ANSELF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISFbits</span><span class="p">.</span><span class="n">TRISF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* D3          */</span>
+<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELFbits</span><span class="p">.</span><span class="n">ANSELF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISFbits</span><span class="p">.</span><span class="n">TRISF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* LED0 off    */</span>
+<span class="w">    </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELDbits</span><span class="p">.</span><span class="n">ANSELD1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISDbits</span><span class="p">.</span><span class="n">TRISD1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* LID_OPEN    */</span>
+<span class="w">    </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELDbits</span><span class="p">.</span><span class="n">ANSELD2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISDbits</span><span class="p">.</span><span class="n">TRISD2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* LID_FAULT   */</span>
 <span class="w">    </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELDbits</span><span class="p">.</span><span class="n">ANSELD4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISDbits</span><span class="p">.</span><span class="n">TRISD4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* HEARTBEAT_B */</span>
+
+<span class="cp">#if BENCH_BYPASS</span>
+<span class="w">    </span><span class="cm">/* rework only: RD5 (J5 pin 1) high = 3.3 V feed for the photoresistor */</span>
+<span class="w">    </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="n">ANSELDbits</span><span class="p">.</span><span class="n">ANSELD5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">TRISDbits</span><span class="p">.</span><span class="n">TRISD5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="cp">#endif</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">set_d4</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">on</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">LATCbits</span><span class="p">.</span><span class="n">LATC5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">on</span><span class="p">;</span>
+<span class="cp">#if BENCH_BYPASS</span>
+<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">              </span><span class="cm">/* RF3 powers the bypass: keep high */</span>
+<span class="cp">#else</span>
+<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">     </span><span class="cm">/* Nano LED0 (active low) mirrors D4 */</span>
+<span class="cp">#endif</span>
 <span class="p">}</span>
 
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">self_test</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="n">LATCbits</span><span class="p">.</span><span class="n">LATC5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="n">set_d4</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">  </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="n">__delay_ms</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
-<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">LATCbits</span><span class="p">.</span><span class="n">LATC5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="n">set_d4</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
 <span class="p">}</span>
 
+<span class="cm">/* ================= hub messages ================= */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">send_lid</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">lid</span><span class="p">)</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="n">to_hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"LID:%u</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">lid</span><span class="p">);</span><span class="w">     </span><span class="n">to_hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">send_fault</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">fault</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">to_hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"FAULT:%u</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">);</span><span class="w"> </span><span class="n">to_hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="cm">/* ================= main ================= */</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">io_init</span><span class="p">();</span>
@@ -1321,70 +1556,115 @@
 <span class="w">    </span><span class="n">uart_init</span><span class="p">();</span>
 <span class="w">    </span><span class="n">self_test</span><span class="p">();</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\r\n</span><span class="s">Board B firmware - Team 102 (lid sensing)</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\r\n</span><span class="s">Board B firmware v3 - Team 102 (lid sensing)%s</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span>
+<span class="w">           </span><span class="n">BENCH_BYPASS</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">" [BENCH_BYPASS]"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_flush</span><span class="p">();</span>
 
-<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">t_ms</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="cm">/* free-running ms counter          */</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">lid_open</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">last_raw</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">lid_open</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">stable_cnt</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">disagree_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">fault</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">last_fault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">last_lid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFF</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">mv</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">t_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                         </span><span class="cm">/* 1 ms counter, wraps at 60 s */</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">mv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">lid_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">last_raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">raw_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">disagree_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">off_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">rail_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">fault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">last_lid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFF</span><span class="p">,</span><span class="w"> </span><span class="n">last_fault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFF</span><span class="p">;</span><span class="w">   </span><span class="cm">/* force first report */</span>
+
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">dose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">dose_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">btn_raw_last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">btn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">btn_stuck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">btn_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">btn_held_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">hub_rx_seen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 
 <span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="cm">/* --- read inputs --- */</span>
-<span class="w">        </span><span class="n">mv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adc_mv</span><span class="p">();</span>
-<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">raw_cmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PORTBbits</span><span class="p">.</span><span class="n">RB0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">btn</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">PORTDbits</span><span class="p">.</span><span class="n">RD3</span><span class="p">;</span><span class="w">          </span><span class="cm">/* 1 = pressed */</span>
+<span class="w">        </span><span class="cm">/* ---------- every 10 ms: sensor + lid + fault logic ---------- */</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">t_ms</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">ADC_PERIOD_MS</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">mv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adc_mv</span><span class="p">();</span>
 
-<span class="w">        </span><span class="cm">/* --- lid state from the light reading (ADC), with hysteresis,</span>
-<span class="cm">         *     confirmed over 2 ticks (20 ms). The comparator is kept as</span>
-<span class="cm">         *     a cross-check for LID_FAULT. --- */</span>
-<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">raw_lid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lid_open</span><span class="p">;</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mv</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">MV_LID_OPEN</span><span class="p">)</span><span class="w">        </span><span class="n">raw_lid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mv</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MV_LID_CLOSED</span><span class="p">)</span><span class="w"> </span><span class="n">raw_lid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">raw_lid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">last_raw</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stable_cnt</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">stable_cnt</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">        </span><span class="k">else</span><span class="w">                     </span><span class="p">{</span><span class="w"> </span><span class="n">stable_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">last_raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw_lid</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stable_cnt</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">lid_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw_lid</span><span class="p">;</span>
+<span class="w">            </span><span class="cm">/* lid from ADC with hysteresis */</span>
+<span class="w">            </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lid_open</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mv</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">MV_LID_OPEN</span><span class="p">)</span><span class="w">        </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mv</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MV_LID_CLOSED</span><span class="p">)</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="cp">#if BENCH_BYPASS</span>
+<span class="w">            </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">mv</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">MV_LID_OPEN</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1u</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0u</span><span class="p">;</span>
+<span class="cp">#endif</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">LID_INVERTED</span><span class="p">)</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="o">!</span><span class="n">raw</span><span class="p">;</span>
 
-<span class="w">        </span><span class="cm">/* --- fault: ADC and comparator disagree for &gt; 1 s, or sensor off --- */</span>
-<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">disagree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">raw_cmp</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">lid_open</span><span class="p">);</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">disagree</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">disagree_ms</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2000</span><span class="p">)</span><span class="w"> </span><span class="n">disagree_ms</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">TICK_MS</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">        </span><span class="k">else</span><span class="w">          </span><span class="p">{</span><span class="w"> </span><span class="n">disagree_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">        </span><span class="n">fault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">disagree_ms</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">mv</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MV_DISCONNECTED</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">raw</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">last_raw</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">raw_ms</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">LID_CONFIRM_MS</span><span class="p">)</span><span class="w"> </span><span class="n">raw_ms</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">ADC_PERIOD_MS</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span><span class="w">                 </span><span class="p">{</span><span class="w"> </span><span class="n">raw_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">last_raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">raw_ms</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">LID_CONFIRM_MS</span><span class="p">)</span><span class="w"> </span><span class="n">lid_open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw</span><span class="p">;</span>
 
-<span class="w">        </span><span class="cm">/* --- outputs --- */</span>
-<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">beat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">t_ms</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span><span class="w">        </span><span class="cm">/* 1 Hz heartbeat */</span>
-<span class="w">        </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">beat</span><span class="p">;</span>
-<span class="w">        </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">beat</span><span class="p">;</span>
-
-<span class="w">        </span><span class="n">LATCbits</span><span class="p">.</span><span class="n">LATC5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lid_open</span><span class="p">;</span><span class="w">                 </span><span class="cm">/* D4: on while cap open (SW1 ignored) */</span>
-
-<span class="w">        </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lid_open</span><span class="p">;</span>
-<span class="w">        </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fault</span><span class="p">;</span>
-<span class="w">        </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">lid_open</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">((</span><span class="n">t_ms</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100</span><span class="p">))</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="cm">/* Nano LED0: fast debug flash while open */</span>
-
-<span class="w">        </span><span class="cm">/* --- messages to hub on change --- */</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lid_open</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">last_lid</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">to_hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"LID:%u</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">lid_open</span><span class="p">);</span><span class="w"> </span><span class="n">to_hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">            </span><span class="n">last_lid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lid_open</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fault</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">last_fault</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">to_hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"FAULT:%u</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">);</span><span class="w"> </span><span class="n">to_hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">            </span><span class="n">last_fault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fault</span><span class="p">;</span>
+<span class="w">            </span><span class="cm">/* fault 1: comparator disagrees with ADC */</span>
+<span class="cp">#if CMP_CHECK</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PORTBbits</span><span class="p">.</span><span class="n">RB0</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">lid_open</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">disagree_ms</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">CMP_FAULT_MS</span><span class="p">)</span><span class="w"> </span><span class="n">disagree_ms</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">ADC_PERIOD_MS</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span><span class="w">                             </span><span class="n">disagree_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="cp">#endif</span>
+<span class="w">            </span><span class="cm">/* fault 2: sensor disconnected (~0 V) */</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mv</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MV_DISCONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">off_ms</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">OFF_FAULT_MS</span><span class="p">)</span><span class="w"> </span><span class="n">off_ms</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">ADC_PERIOD_MS</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span><span class="w">                        </span><span class="n">off_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="cm">/* fault 3: stuck at the 3.3 V rail */</span>
+<span class="cp">#if RAIL_CHECK</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mv</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">MV_RAIL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rail_ms</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">RAIL_FAULT_MS</span><span class="p">)</span><span class="w"> </span><span class="n">rail_ms</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">ADC_PERIOD_MS</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span><span class="w">                </span><span class="n">rail_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="cp">#endif</span>
+<span class="w">            </span><span class="n">fault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">disagree_ms</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">CMP_FAULT_MS</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">off_ms</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">OFF_FAULT_MS</span><span class="p">)</span>
+<span class="w">                 </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">rail_ms</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">RAIL_FAULT_MS</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 
-<span class="w">        </span><span class="cm">/* --- debug print every 500 ms --- */</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">t_ms</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">500</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"light=%4u mV  lid=%s  fault=%u  btn=%u  dose=%u</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span>
-<span class="w">                   </span><span class="n">mv</span><span class="p">,</span><span class="w"> </span><span class="n">lid_open</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"OPEN  "</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"CLOSED"</span><span class="p">,</span><span class="w"> </span><span class="n">fault</span><span class="p">,</span><span class="w"> </span><span class="n">btn</span><span class="p">,</span>
-<span class="w">                   </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">PORTDbits</span><span class="p">.</span><span class="n">RD0</span><span class="p">);</span>
+<span class="w">        </span><span class="cm">/* ---------- DOSE_READY from hub (J1 pin 1), 50 ms confirm ---------- */</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PORTDbits</span><span class="p">.</span><span class="n">RD0</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">dose</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">++</span><span class="n">dose_ms</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">DOSE_CONFIRM_MS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">dose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PORTDbits</span><span class="p">.</span><span class="n">RD0</span><span class="p">;</span><span class="w"> </span><span class="n">dose_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">dose_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">        </span><span class="cm">/* ---------- SW1 debug button: debounce + stuck detection ---------- */</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">PORTDbits</span><span class="p">.</span><span class="n">RD3</span><span class="p">;</span><span class="w">                       </span><span class="cm">/* 1 = pressed */</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">btn_raw_last</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">btn_raw_last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="n">btn_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">btn_ms</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">BTN_DEBOUNCE_MS</span><span class="p">)</span><span class="w"> </span><span class="n">btn_ms</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">btn_ms</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">BTN_DEBOUNCE_MS</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">btn</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">btn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">btn</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">btn_stuck</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                     </span><span class="cm">/* clean press */</span>
+<span class="w">                </span><span class="n">send_lid</span><span class="p">(</span><span class="n">lid_open</span><span class="p">);</span><span class="w">  </span><span class="n">send_fault</span><span class="p">(</span><span class="n">fault</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"SW1: status re-sent to hub</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">btn</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">btn_held_ms</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">BTN_STUCK_MS</span><span class="p">)</span><span class="w"> </span><span class="n">btn_held_ms</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">btn_stuck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="n">btn_held_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">btn_stuck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="cm">/* ---------- UART1 from hub (J1 pin 4): '?' = status request ---------- */</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">U1FIFObits</span><span class="p">.</span><span class="n">RXBE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">U1RXB</span><span class="p">;</span>
+<span class="w">            </span><span class="n">hub_rx_seen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'?'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">send_lid</span><span class="p">(</span><span class="n">lid_open</span><span class="p">);</span><span class="w"> </span><span class="n">send_fault</span><span class="p">(</span><span class="n">fault</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
 
-<span class="w">        </span><span class="n">__delay_ms</span><span class="p">(</span><span class="n">TICK_MS</span><span class="p">);</span>
-<span class="w">        </span><span class="n">t_ms</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">TICK_MS</span><span class="p">;</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">t_ms</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">60000u</span><span class="p">)</span><span class="w"> </span><span class="n">t_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="cm">/* ---------- outputs ---------- */</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">beat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">t_ms</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1000u</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">500u</span><span class="p">;</span><span class="w">            </span><span class="cm">/* 1 Hz */</span>
+<span class="w">        </span><span class="n">LATFbits</span><span class="p">.</span><span class="n">LATF2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">beat</span><span class="p">;</span><span class="w">                           </span><span class="cm">/* D3          */</span>
+<span class="w">        </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">beat</span><span class="p">;</span><span class="w">                           </span><span class="cm">/* HEARTBEAT_B */</span>
+<span class="w">        </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lid_open</span><span class="p">;</span><span class="w">                       </span><span class="cm">/* LID_OPEN    */</span>
+<span class="w">        </span><span class="n">LATDbits</span><span class="p">.</span><span class="n">LATD2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fault</span><span class="p">;</span><span class="w">                          </span><span class="cm">/* LID_FAULT   */</span>
+
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">d4</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fault</span><span class="p">)</span><span class="w">          </span><span class="n">d4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">t_ms</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100u</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">50u</span><span class="p">;</span><span class="w">    </span><span class="cm">/* 10 Hz strobe          */</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lid_open</span><span class="p">)</span><span class="w">  </span><span class="n">d4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                      </span><span class="cm">/* cap open: solid on    */</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dose</span><span class="p">)</span><span class="w">      </span><span class="n">d4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">t_ms</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">250u</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">125u</span><span class="p">;</span><span class="w">   </span><span class="cm">/* dose due: 4 Hz blink  */</span>
+<span class="w">        </span><span class="k">else</span><span class="w">                </span><span class="n">d4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                      </span><span class="cm">/* closed, nothing due   */</span>
+<span class="w">        </span><span class="n">set_d4</span><span class="p">(</span><span class="n">d4</span><span class="p">);</span>
+
+<span class="w">        </span><span class="cm">/* ---------- hub messages on change ---------- */</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lid_open</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">last_lid</span><span class="p">)</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">send_lid</span><span class="p">(</span><span class="n">lid_open</span><span class="p">);</span><span class="w">  </span><span class="n">last_lid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lid_open</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fault</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">last_fault</span><span class="p">)</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="n">send_fault</span><span class="p">(</span><span class="n">fault</span><span class="p">);</span><span class="w">   </span><span class="n">last_fault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fault</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="cm">/* ---------- debug status every 0.5 s ---------- */</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">t_ms</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">STATUS_PERIOD_MS</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"light=%4u mV lid=%s cmp=%u fault=%u dose=%u btn=%u%s rx=%u</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span>
+<span class="w">                   </span><span class="n">mv</span><span class="p">,</span><span class="w"> </span><span class="n">lid_open</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"OPEN  "</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"CLOSED"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">PORTBbits</span><span class="p">.</span><span class="n">RB0</span><span class="p">,</span>
+<span class="w">                   </span><span class="n">fault</span><span class="p">,</span><span class="w"> </span><span class="n">dose</span><span class="p">,</span><span class="w"> </span><span class="n">btn</span><span class="p">,</span><span class="w"> </span><span class="n">btn_stuck</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"(stuck)"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="n">hub_rx_seen</span><span class="p">);</span>
+<span class="w">            </span><span class="n">hub_rx_seen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">uart_service</span><span class="p">();</span>
+<span class="w">        </span><span class="n">__delay_ms</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">++</span><span class="n">t_ms</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">60000u</span><span class="p">)</span><span class="w"> </span><span class="n">t_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -1443,13 +1723,13 @@
         
         
           
-          <a href="../../Appendix/" class="md-footer__link md-footer__link--next" aria-label="Next: Appendix">
+          <a href="../../08-Hardware-V2/Hardware-V2/" class="md-footer__link md-footer__link--next" aria-label="Next: Hardware V2.0">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Appendix
+                Hardware V2.0
               </div>
             </div>
             <div class="md-footer__button md-icon">
